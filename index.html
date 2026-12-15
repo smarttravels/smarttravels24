@@ -635,7 +635,8 @@ function renderMy(){
       c.appendChild(E("p",0,[t.airline,t.flightNumber].filter(Boolean).join(" • ")));
       c.appendChild(E("p",0,(t.fromAirport||"-")+" → "+(t.toAirport||"-")));
       c.appendChild(E("p",0,"Travel: "+dayT(t.travelDate)+"  •  PNR: "+(t.pnr||"-") ));
-      c.appendChild(E("p",0,"Agency reference: "+(t.ticketReference||"-")));
+      if(t.fareType)c.appendChild(E("p",0,t.fareType==="REFUNDABLE"?"Refundable PNR":"Non-Refundable PNR"));
+      c.appendChild(E("p",0,"Booking reference: "+(t.bookingRef||t.ticketReference||"-")));
       if(t.pdfAvailable){
         const b=E("button","btn b-out sm","Download E-Ticket PDF");b.type="button";
         b.onclick=()=>downloadETicket(t,b);c.appendChild(b);
