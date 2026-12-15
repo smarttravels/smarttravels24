@@ -224,7 +224,7 @@ body.acopen{overflow:hidden}
   <div class="pf-head achero"><div class="pf-av" id="pfAv"></div><div class="pf-id"><h2 class="title" id="pfName"></h2><div id="pfPhone"></div><div id="pfEmail"></div></div></div>
   <div class="pf-sum" id="pfSum"></div>
   <div class="pf-next" id="pfNext"></div>
-  <div class="pf-tabs"><button type="button" data-t="up" class="on">Upcoming journeys</button><button type="button" data-t="past">Past journeys</button><button type="button" data-t="rc">Receipts</button><button type="button" data-t="et">E-Tickets</button></div>
+  <div class="pf-tabs"><button type="button" data-t="up" class="on">Upcoming journeys</button><button type="button" data-t="past">Past journeys</button><button type="button" data-t="rc">Receipts</button><button type="button" data-t="et">E-Tickets</button><button type="button" data-t="inv">Invoices</button></div>
   <div id="myList" class="pf-list"></div>
   <a class="btn b-wa sm" data-wa href="#" target="_blank" rel="noopener" style="margin-top:18px">WhatsApp us</a>
 </div></section>
@@ -609,6 +609,22 @@ function renderMy(){
       c.appendChild(E("p",0,dayT(p.createdAt)+"  •  "+(p.paymentMode||p.method||"")));if(p.utr)c.appendChild(E("p",0,"UTR: "+p.utr));list.appendChild(c)});
     if(!MY.receipts.length)list.appendChild(E("div","pf-card","No receipts yet."));return;
   }
+  if(myTab==="inv"){
+    const invs=(MY.bills||[]).filter(b=>b.pdfAvailable);
+    invs.sort((a,b)=>(b.billDate||0)-(a.billDate||0));
+    invs.forEach(b=>{
+      const c=E("div","pf-card"),r=E("div","row");
+      r.appendChild(E("h4",0,"Invoice "+b.billNo));
+      r.appendChild(E("span","tag","PDF available"));c.appendChild(r);
+      c.appendChild(E("p",0,"Date: "+dayT(b.billDate)+(b.passengerName?"  •  "+b.passengerName:"")));
+      c.appendChild(E("p",0,[b.airline,b.sector,b.travelDate?"Travel: "+dayT(b.travelDate):""].filter(Boolean).join("  •  ")));
+      const bt=E("button","btn b-out sm","Download Invoice PDF");bt.type="button";
+      bt.onclick=()=>downloadInvoice(b,bt);c.appendChild(bt);
+      list.appendChild(c);
+    });
+    if(!invs.length)list.appendChild(E("div","pf-card","No invoices available. An invoice appears here after SMART TRAVELS generates it, and is removed one month after the travel date."));
+    return;
+  }
   if(myTab==="et"){
     const tickets=MY.eTickets||[];
     tickets.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
@@ -643,7 +659,7 @@ function renderMy(){
     if(o.paymentMode)c.appendChild(E("p",0,"Payment mode: "+o.paymentMode));
     if(o.utr)c.appendChild(E("p",0,"UTR: "+o.utr));
     const b=billFor(o);
-    if(b){const bt=E("button","btn b-out sm","Download bill "+b.billNo);bt.type="button";bt.onclick=()=>printBill(b);c.appendChild(bt)}
+    if(b&&b.pdfAvailable){const bt=E("button","btn b-out sm","Download invoice "+b.billNo);bt.type="button";bt.onclick=()=>downloadInvoice(b,bt);c.appendChild(bt)}
     if(due>0.009){const w=E("a","btn b-wa sm","Ask about payment on WhatsApp");w.target="_blank";w.rel="noopener";w.href=wa("Hi Team, payment query for "+o.passengerName+" PNR "+(o.pnr||"-")+", due "+rs(due));c.appendChild(w)}
     list.appendChild(c);
   });
@@ -660,6 +676,19 @@ async function downloadETicket(t,btn){
     a.download=(z.fileName||("SMART-TRAVELS-"+(t.ticketReference||"ETicket")+".pdf")).replace(/[^A-Za-z0-9._-]/g,"_");
     document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
   }catch(e){alert("Could not download this E-Ticket. It may have expired. Please try again or contact SMART TRAVELS.")}
+  if(btn){btn.disabled=false;}
+}
+async function downloadInvoice(b,btn){
+  if(btn){btn.disabled=true;}
+  try{
+    const z=await api("/invoice/download",{billUuid:b.uuid},localStorage.getItem("st_t"));
+    const raw=atob(z.pdfBase64||"");const bytes=new Uint8Array(raw.length);
+    for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
+    const url=URL.createObjectURL(new Blob([bytes],{type:"application/pdf"}));
+    const a=document.createElement("a");a.href=url;
+    a.download=(z.fileName||("Invoice-"+(b.billNo||"Invoice")+".pdf")).replace(/[^A-Za-z0-9._-]/g,"_");
+    document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+  }catch(e){alert("Could not download this invoice. It may have expired. Please try again or contact SMART TRAVELS.")}
   if(btn){btn.disabled=false;}
 }
 function openAcct(){const b=$("my");if(b.style.display==="none")history.pushState({ac:1},"");b.style.display="";document.body.classList.add("acopen");b.scrollTop=0}
@@ -721,6 +750,7 @@ render();
  *   POST /logout      end the session
  *   POST /mybookings  logged-in customer's own bookings (Drive JSON via Supabase)
  *   POST /eticket/download  one E-Ticket PDF of the logged-in customer (only before expiry)
+ *   POST /invoice/download  one Invoice PDF of the logged-in customer (only before expiry)
  *
  * Settings (Worker > Settings)
  * Binding:  ST_KV (KV namespace)
@@ -776,6 +806,7 @@ export default {
         case "/reset": return await resetPassword(env, body, ip, reply, fail);
         case "/mybookings": return await myBookings(env, request, reply, fail);
         case "/eticket/download": return await downloadETicket(env, request, body, reply, fail);
+        case "/invoice/download": return await downloadInvoice(env, request, body, reply, fail);
         case "/me": return await me(env, request, reply, fail);
         case "/logout": return await logout(env, request, reply);
         default: return fail("not_found", 404);
@@ -955,7 +986,16 @@ async function myBookings(env, request, reply, fail) {
   const last10 = (v) => String(v || "").replace(/\D/g, "").slice(-10);
   const mine = new Set((data.customers || []).filter((c) => c.email === sess.email).map((c) => last10(c.phone)).filter((p) => p.length === 10));
   const phones = [...mine];
-  const bills = (data.bills || []).filter((x) => mine.has(last10(x.phone)));
+  // Invoices: only the ones generated in the app and still before expiry. PDF bytes are NOT sent here;
+  // the website fetches one via /invoice/download.
+  const nowMs = Date.now();
+  const bills = (data.bills || []).filter((x) => mine.has(last10(x.phone))).map((b) => {
+    const copy = { ...b };
+    copy.pdfAvailable = !!copy.pdfBase64 && Number(copy.expiryAt) > nowMs;
+    delete copy.pdfBase64;
+    delete copy.pdfFileName;
+    return copy;
+  }).filter((b) => b.pdfAvailable);
   // E-Tickets are read from the existing Google Drive website JSON mirror.
   // Keep metadata/history after expiry, but never return an expired PDF payload.
   const now = Date.now();
@@ -1000,6 +1040,26 @@ async function downloadETicket(env, request, b, reply, fail) {
   if (!t.pdfBase64 || !Number(t.expiryAt) || Number(t.expiryAt) <= Date.now()) return fail("expired", 410);
   const name = String("SMART-TRAVELS-" + (t.ticketReference || "ETicket") + ".pdf").replace(/[^A-Za-z0-9._-]/g, "_");
   return reply({ ok: true, fileName: name, pdfBase64: String(t.pdfBase64) });
+}
+
+async function downloadInvoice(env, request, b, reply, fail) {
+  const token = bearer(request);
+  if (!/^[0-9a-f]{64}$/.test(token)) return fail("cred", 401);
+  const sess = JSON.parse((await env.ST_KV.get("s:" + (await sha256(token)))) || "null");
+  const user = sess && JSON.parse((await env.ST_KV.get(userKey(sess.email))) || "null");
+  if (!sess || !user || user.ver !== sess.ver) return fail("cred", 401);
+  if (!(await hit(env, "rl:invd:" + sess.email, 30, 3600))) return fail("rate", 429);
+  const billUuid = clean(b.billUuid, 80);
+  if (!/^[A-Za-z0-9_-]{8,80}$/.test(billUuid)) return fail("bad_input");
+  const data = await driveJson(env);
+  const l10 = (v) => String(v || "").replace(/\D/g, "").slice(-10);
+  // Same rule as /mybookings: verified email -> phone saved in the app profile -> that phone's invoices only.
+  const mine = new Set((data.customers || []).filter((c) => String(c.email || "").toLowerCase() === sess.email).map((c) => l10(c.phone)).filter((p) => p.length === 10));
+  const inv = (data.bills || []).find((x) => x.uuid === billUuid && mine.has(l10(x.phone)));
+  if (!inv) return fail("not_found", 404);
+  if (!inv.pdfBase64 || !Number(inv.expiryAt) || Number(inv.expiryAt) <= Date.now()) return fail("expired", 410);
+  const name = String("Invoice-" + (inv.billNo || "Invoice") + ".pdf").replace(/[^A-Za-z0-9._-]/g, "_");
+  return reply({ ok: true, fileName: name, pdfBase64: String(inv.pdfBase64) });
 }
 
 async function me(env, request, reply, fail) {
