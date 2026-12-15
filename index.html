@@ -115,6 +115,7 @@ footer{border-top:1px solid var(--line);background:#050506;padding:48px 0 100px;
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center;z-index:100;padding:16px}.modal.open{display:flex}
 .dlg{background:var(--panel);border:1px solid var(--gold);border-radius:22px;width:min(430px,100%);padding:28px;position:relative;max-height:92vh;overflow:auto}
 .dlg .x{position:absolute;right:14px;top:10px;border:0;background:none;font-size:28px;cursor:pointer;color:var(--mute)}
+.dlg.pvd{width:min(680px,100%)}.pvb h4{color:var(--gold2);font-size:15px;margin:16px 0 6px}.pvb ul{margin:0 0 6px 18px;color:var(--mute);font-size:14px}.pvb li{margin-bottom:6px}
 .dlg h3{font-size:22px;margin-bottom:14px}.dlg p{font-size:14px;color:var(--mute);margin-bottom:10px}
 .tabs{display:flex;background:#0c0c0f;border-radius:999px;padding:4px;margin-bottom:16px;border:1px solid var(--line)}
 .tabs button{flex:1;border:0;background:none;padding:10px;border-radius:999px;font:600 14px inherit;font-family:inherit;cursor:pointer;color:var(--mute)}.tabs .on{background:var(--gold);color:#1a1405}
@@ -337,9 +338,9 @@ body.acopen{overflow:hidden}
     <button class="link" id="forgotBtn" type="button" data-i="af"></button>
   </form>
 </div></div>
-<div class="modal" id="pvModal" role="dialog" aria-modal="true"><div class="dlg">
+<div class="modal" id="pvModal" role="dialog" aria-modal="true"><div class="dlg pvd">
   <button class="x" type="button" data-close aria-label="Close">×</button>
-  <h3 class="serif" data-i="pvt"></h3><p data-i="pv1"></p><p data-i="pv2"></p><p data-i="pv3"></p><p data-i="pv4"></p>
+  <h3 class="serif" data-i="pvt"></h3><div class="pvb" id="pvBody"></div>
 </div></div>
 
 <script>
@@ -382,8 +383,8 @@ wyt:"Why SMART TRAVELS",w1t:"Clear guidance",w1d:"Rules and documents explained 
 ctt:"Get in touch",ctl:"Fill the form – your message opens in WhatsApp, ready to send.",lp:"Phone",le:"Email",la:"Address",
 bgt:"Passport, visa or large documents?",bgd:"Send big files to this Gmail:",copy:"Copy email",copied:"Copied!",
 fmt:"Enquiry form",fn:"Your name *",fph:"Mobile / WhatsApp *",fe:"Email (optional)",fs:"Service *",fm:"Message",fmp:"Where do you want to travel? Date? Any question?",fsend:"Send on WhatsApp",ffine:"By sending, you agree that we may contact you about your enquiry.",
-tag:"Your Journey, Our Priority",rights:"All rights reserved.",pv:"Privacy",fab:"Chat with us",
-pv4:"Airline cancellations and refunds: if an airline cancels a booking (PNR), the customer receives the refund only when the airline releases it, and only for the amount the airline refunds. SMART TRAVELS convenience charges are deducted from that refund. We have no control over the airline's refund amount or timing. If a new booking is needed, it must be paid for in full.",pvt:"Privacy",pv1:"We collect your name, phone number and email only to answer your enquiry and to verify your account.",pv2:"We do not sell or share your details. Passwords are never stored in readable form.",pv3:"To delete your data, message us on WhatsApp or email "+MAIL+".",
+tag:"Your Journey, Our Priority",rights:"All rights reserved.",pv:"Privacy & Refunds",fab:"Chat with us",
+pv4:"Airline cancellations and refunds: if an airline cancels a booking (PNR), the customer receives the refund only when the airline releases it, and only for the amount the airline refunds. SMART TRAVELS convenience charges are deducted from that refund. We have no control over the airline's refund amount or timing. If a new booking is needed, it must be paid for in full.",pvt:"Privacy & Refund Policy",pv1:"We collect your name, phone number and email only to answer your enquiry and to verify your account.",pv2:"We do not sell or share your details. Passwords are never stored in readable form.",pv3:"To delete your data, message us on WhatsApp or email "+MAIL+".",
 e_name:"Please enter your name.",e_phone:"Please enter a valid mobile number.",e_email:"Please enter a valid email.",e_pw:"Password must be at least 8 characters.",ok_enq:"Done! WhatsApp is opening with your message. We will reply soon.",
 at:"Your SMART TRAVELS account",ain:"Login",aup:"Create account",an:"Full name",aph:"Mobile number (10 digits)",apc:"Confirm password",e_match:"The two passwords do not match.",ae:"Email",ap:"Password (min 8 characters)",anp:"New password (min 8 characters)",ao:"6-digit code from your email",af:"Forgot password?",aback:"Back to login",asend:"Send code",aver:"Verify & create account",ares:"Reset password",
 asent:"We sent a 6-digit code to your email. It works for 10 minutes. Please check Spam too.",adone:"Password changed. Please login.",hello:"Hello",
@@ -398,8 +399,8 @@ wyt:"SMART TRAVELS क्यों",w1t:"साफ़ मार्गदर्�
 ctt:"संपर्क करें",ctl:"फ़ॉर्म भरें। आपका संदेश WhatsApp में खुलेगा, बस Send दबाएँ।",lp:"फ़ोन",le:"ईमेल",la:"पता",
 bgt:"पासपोर्ट, वीज़ा या भारी दस्तावेज़?",bgd:"बड़ी फ़ाइलें इस Gmail पर भेजें:",copy:"ईमेल कॉपी करें",copied:"कॉपी हो गया!",
 fmt:"पूछताछ फ़ॉर्म",fn:"आपका नाम *",fph:"मोबाइल / WhatsApp *",fe:"ईमेल (वैकल्पिक)",fs:"सेवा *",fm:"संदेश",fmp:"कहाँ जाना है? कब? कोई सवाल?",fsend:"WhatsApp पर भेजें",ffine:"भेजने पर आप सहमत हैं कि हम आपकी पूछताछ के लिए आपसे संपर्क कर सकते हैं।",
-tag:"आपकी यात्रा, हमारी प्राथमिकता",rights:"सर्वाधिकार सुरक्षित।",pv:"प्राइवेसी",fab:"हमसे बात करें",
-pv4:"एयरलाइन कैंसिलेशन और रिफ़ंड: अगर एयरलाइन किसी बुकिंग (PNR) को कैंसिल कर देती है, तो रिफ़ंड तभी और उतना ही ग्राहक को मिलेगा जितना एयरलाइन देगी। उसमें से SMART TRAVELS का कन्वीनियंस चार्ज काटा जाएगा। रिफ़ंड की रकम और समय पर हमारा कोई नियंत्रण नहीं है। नई बुकिंग करनी हो तो उसका पूरा पेमेंट देना होगा।",pvt:"प्राइवेसी",pv1:"हम आपका नाम, फ़ोन नंबर और ईमेल सिर्फ़ आपकी पूछताछ का जवाब देने और खाता वेरिफ़ाई करने के लिए लेते हैं।",pv2:"आपकी जानकारी बेची या साझा नहीं की जाती। पासवर्ड पढ़ने लायक रूप में कभी स्टोर नहीं होता।",pv3:"डेटा हटवाने के लिए WhatsApp पर संदेश करें या "+MAIL+" पर ईमेल करें।",
+tag:"आपकी यात्रा, हमारी प्राथमिकता",rights:"सर्वाधिकार सुरक्षित।",pv:"प्राइवेसी और रिफ़ंड",fab:"हमसे बात करें",
+pv4:"एयरलाइन कैंसिलेशन और रिफ़ंड: अगर एयरलाइन किसी बुकिंग (PNR) को कैंसिल कर देती है, तो रिफ़ंड तभी और उतना ही ग्राहक को मिलेगा जितना एयरलाइन देगी। उसमें से SMART TRAVELS का कन्वीनियंस चार्ज काटा जाएगा। रिफ़ंड की रकम और समय पर हमारा कोई नियंत्रण नहीं है। नई बुकिंग करनी हो तो उसका पूरा पेमेंट देना होगा।",pvt:"प्राइवेसी और रिफ़ंड पॉलिसी",pv1:"हम आपका नाम, फ़ोन नंबर और ईमेल सिर्फ़ आपकी पूछताछ का जवाब देने और खाता वेरिफ़ाई करने के लिए लेते हैं।",pv2:"आपकी जानकारी बेची या साझा नहीं की जाती। पासवर्ड पढ़ने लायक रूप में कभी स्टोर नहीं होता।",pv3:"डेटा हटवाने के लिए WhatsApp पर संदेश करें या "+MAIL+" पर ईमेल करें।",
 e_name:"कृपया अपना नाम लिखें।",e_phone:"कृपया सही मोबाइल नंबर लिखें।",e_email:"कृपया सही ईमेल लिखें।",e_pw:"पासवर्ड कम से कम 8 अक्षर का होना चाहिए।",ok_enq:"हो गया! WhatsApp आपके संदेश के साथ खुल रहा है। हम जल्द जवाब देंगे।",
 at:"आपका SMART TRAVELS खाता",ain:"लॉगिन",aup:"खाता बनाएँ",an:"पूरा नाम",aph:"मोबाइल नंबर (10 अंक)",apc:"पासवर्ड दोबारा लिखें",e_match:"दोनों पासवर्ड एक जैसे नहीं हैं।",ae:"ईमेल",ap:"पासवर्ड (कम से कम 8 अक्षर)",anp:"नया पासवर्ड (कम से कम 8 अक्षर)",ao:"ईमेल पर आया 6 अंकों का कोड",af:"पासवर्ड भूल गए?",aback:"लॉगिन पर वापस",asend:"कोड भेजें",aver:"वेरिफ़ाई करें और खाता बनाएँ",ares:"पासवर्ड बदलें",
 asent:"हमने आपके ईमेल पर 6 अंकों का कोड भेजा है। यह 10 मिनट चलेगा। Spam भी देख लें।",adone:"पासवर्ड बदल गया। अब लॉगिन करें।",hello:"नमस्ते",
@@ -414,8 +415,8 @@ wyt:"কেন SMART TRAVELS",w1t:"পরিষ্কার দিকনির�
 ctt:"যোগাযোগ করুন",ctl:"ফর্ম পূরণ করুন। আপনার বার্তা WhatsApp-এ খুলবে, শুধু Send চাপুন।",lp:"ফোন",le:"ইমেল",la:"ঠিকানা",
 bgt:"পাসপোর্ট, ভিসা বা বড় নথি?",bgd:"বড় ফাইল এই Gmail-এ পাঠান:",copy:"ইমেল কপি করুন",copied:"কপি হয়েছে!",
 fmt:"জিজ্ঞাসা ফর্ম",fn:"আপনার নাম *",fph:"মোবাইল / WhatsApp *",fe:"ইমেল (ঐচ্ছিক)",fs:"পরিষেবা *",fm:"বার্তা",fmp:"কোথায় যেতে চান? কবে? কোনো প্রশ্ন?",fsend:"WhatsApp-এ পাঠান",ffine:"পাঠালে আপনি সম্মত যে আমরা আপনার জিজ্ঞাসার বিষয়ে যোগাযোগ করতে পারি।",
-tag:"আপনার যাত্রা, আমাদের অগ্রাধিকার",rights:"সর্বস্বত্ব সংরক্ষিত।",pv:"গোপনীয়তা",fab:"আমাদের সঙ্গে কথা বলুন",
-pv4:"এয়ারলাইন বাতিল ও রিফান্ড: কোনও এয়ারলাইন বুকিং (PNR) বাতিল করলে, এয়ারলাইন যখন যতটা রিফান্ড দেবে, গ্রাহক ততটাই পাবেন। সেখান থেকে SMART TRAVELS-এর কনভিনিয়েন্স চার্জ কেটে নেওয়া হবে। রিফান্ডের পরিমাণ ও সময়ের উপর আমাদের নিয়ন্ত্রণ নেই। নতুন বুকিং করতে হলে তার পুরো মূল্য দিতে হবে।",pvt:"গোপনীয়তা",pv1:"আমরা আপনার নাম, ফোন নম্বর ও ইমেল শুধু আপনার জিজ্ঞাসার উত্তর দিতে এবং অ্যাকাউন্ট যাচাই করতে নিই।",pv2:"আপনার তথ্য বিক্রি বা শেয়ার করা হয় না। পাসওয়ার্ড কখনও পড়ার মতো আকারে জমা হয় না।",pv3:"তথ্য মুছতে WhatsApp-এ মেসেজ করুন বা "+MAIL+" এ ইমেল করুন।",
+tag:"আপনার যাত্রা, আমাদের অগ্রাধিকার",rights:"সর্বস্বত্ব সংরক্ষিত।",pv:"গোপনীয়তা ও রিফান্ড",fab:"আমাদের সঙ্গে কথা বলুন",
+pv4:"এয়ারলাইন বাতিল ও রিফান্ড: কোনও এয়ারলাইন বুকিং (PNR) বাতিল করলে, এয়ারলাইন যখন যতটা রিফান্ড দেবে, গ্রাহক ততটাই পাবেন। সেখান থেকে SMART TRAVELS-এর কনভিনিয়েন্স চার্জ কেটে নেওয়া হবে। রিফান্ডের পরিমাণ ও সময়ের উপর আমাদের নিয়ন্ত্রণ নেই। নতুন বুকিং করতে হলে তার পুরো মূল্য দিতে হবে।",pvt:"গোপনীয়তা ও রিফান্ড পলিসি",pv1:"আমরা আপনার নাম, ফোন নম্বর ও ইমেল শুধু আপনার জিজ্ঞাসার উত্তর দিতে এবং অ্যাকাউন্ট যাচাই করতে নিই।",pv2:"আপনার তথ্য বিক্রি বা শেয়ার করা হয় না। পাসওয়ার্ড কখনও পড়ার মতো আকারে জমা হয় না।",pv3:"তথ্য মুছতে WhatsApp-এ মেসেজ করুন বা "+MAIL+" এ ইমেল করুন।",
 e_name:"অনুগ্রহ করে নাম লিখুন।",e_phone:"সঠিক মোবাইল নম্বর লিখুন।",e_email:"সঠিক ইমেল লিখুন।",e_pw:"পাসওয়ার্ড কমপক্ষে ৮ অক্ষরের হতে হবে।",ok_enq:"হয়ে গেছে! WhatsApp আপনার বার্তা সহ খুলছে। আমরা শীঘ্রই উত্তর দেব।",
 at:"আপনার SMART TRAVELS অ্যাকাউন্ট",ain:"লগইন",aup:"অ্যাকাউন্ট খুলুন",an:"পুরো নাম",aph:"মোবাইল নম্বর (১০ অঙ্ক)",apc:"পাসওয়ার্ড আবার লিখুন",e_match:"দুটি পাসওয়ার্ড মিলছে না।",ae:"ইমেল",ap:"পাসওয়ার্ড (কমপক্ষে ৮ অক্ষর)",anp:"নতুন পাসওয়ার্ড (কমপক্ষে ৮ অক্ষর)",ao:"ইমেলে আসা ৬ অঙ্কের কোড",af:"পাসওয়ার্ড ভুলে গেছেন?",aback:"লগইনে ফিরুন",asend:"কোড পাঠান",aver:"যাচাই করে অ্যাকাউন্ট খুলুন",ares:"পাসওয়ার্ড বদলান",
 asent:"আপনার ইমেলে ৬ অঙ্কের কোড পাঠানো হয়েছে। এটি ১০ মিনিট চলবে। Spam-ও দেখুন।",adone:"পাসওয়ার্ড বদলেছে। এবার লগইন করুন।",hello:"নমস্কার",
@@ -453,6 +454,7 @@ const wa=(t)=>"https://api.whatsapp.com/send?phone="+WHATSAPP+"&text="+encodeURI
 const note=(el,k,type)=>{el.className="msg "+(type||"err");el.textContent=T[L][k]||k};
 
 function render(){
+  if($("pvModal").classList.contains("open"))renderPv();
   document.documentElement.lang=L;
   document.querySelectorAll("[data-i]").forEach(e=>e.textContent=tr(e.dataset.i));
   document.querySelectorAll("[data-ph]").forEach(e=>e.placeholder=tr(e.dataset.ph));
@@ -474,7 +476,7 @@ document.addEventListener("click",e=>{
 });
 document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".modal").forEach(m=>m.classList.remove("open"))});
 $("yr").textContent="2025–26";
-$("pvBtn").onclick=()=>$("pvModal").classList.add("open");
+$("pvBtn").onclick=()=>{renderPv();$("pvModal").classList.add("open")};
 $("copyMail").onclick=async()=>{try{await navigator.clipboard.writeText(MAIL)}catch(_){}; $("copyMail").textContent=tr("copied"); setTimeout(()=>$("copyMail").textContent=tr("copy"),1800)};
 
 const routeOn=()=>{const i=+$("f_service").value;return i===0||i===1}; // Domestic / International flights
@@ -545,6 +547,32 @@ $("authForm").addEventListener("submit",async e=>{
   }catch(x){ note(m,"e_"+x.message); }
   btn.disabled=false;
 });
+const PV={
+en:[
+["1. Information we collect",["Your name, mobile number, email address and other contact details that you share with us.","Booking details needed to serve you, such as passenger names, PNR, travel dates, bills and payment references."]],
+["2. Why we collect it",["To contact you about your enquiry or booking.","To send you booking confirmations, bills, E-Tickets and travel updates.","To keep your booking status updated on the customer portal.","To verify you by email OTP and, after login, to show you your own bookings, bills, receipts and E-Tickets."]],
+["3. Sharing of information",["We do not sell your information.","Details are shared only with airlines and service providers where needed to complete your booking, or when required by law."]],
+["4. Security and retention",["Passwords are never stored in readable form, and each customer can see only their own bookings.","An E-Ticket PDF stays on the portal only until one month after the travel date and is then deleted automatically. Booking and billing records are kept for accounting and legal purposes."]],
+["5. Your choices",["To correct or delete your data, message us on WhatsApp or email "+MAIL+"."]],
+["6. Refund and cancellation policy",["How refunds work: a refund follows the payment chain. The airline pays our partner, the partner pays the agent, and then SMART TRAVELS receives it. We refund the customer only after the money has been received in our account; until then no refund can be released.","Airline-cancelled bookings: if an airline cancels a ticket (PNR), the refund is passed on to you only for the amount the airline refunds, after we receive it, less our convenience charge.","Cancellations requested by the customer: the airline's fare rules and cancellation charges apply first, then our convenience fee is deducted. The final remaining amount is refunded to you after we receive it.","Amount and timing: the refund amount and its timing are decided by the airline and our partner, and we have no control over them.","New booking: if you still need to travel, a new booking is required and must be paid for in full."]]
+],
+hi:[
+["1. हम कौन सी जानकारी लेते हैं",["आपका नाम, मोबाइल नंबर, ईमेल और अन्य संपर्क विवरण जो आप हमें देते हैं।","आपकी सेवा के लिए ज़रूरी बुकिंग विवरण, जैसे यात्री का नाम, PNR, यात्रा की तारीख़, बिल और पेमेंट रेफ़रेंस।"]],
+["2. हम यह जानकारी क्यों लेते हैं",["आपकी पूछताछ या बुकिंग के बारे में आपसे संपर्क करने के लिए।","बुकिंग कन्फ़र्मेशन, बिल, E-Ticket और यात्रा की जानकारी भेजने के लिए।","कस्टमर पोर्टल पर आपकी बुकिंग की स्थिति अपडेट रखने के लिए।","ईमेल OTP से आपकी पहचान जाँचने और लॉगिन के बाद आपकी अपनी बुकिंग, बिल, रसीद और E-Ticket दिखाने के लिए।"]],
+["3. जानकारी साझा करना",["हम आपकी जानकारी बेचते नहीं हैं।","बुकिंग पूरी करने के लिए ज़रूरत होने पर या क़ानून के अनुसार ही जानकारी एयरलाइन और सेवा-प्रदाताओं से साझा की जाती है।"]],
+["4. सुरक्षा और रिकॉर्ड",["पासवर्ड कभी पढ़ने लायक रूप में स्टोर नहीं होता, और हर ग्राहक सिर्फ़ अपनी बुकिंग देख सकता है।","E-Ticket PDF पोर्टल पर यात्रा की तारीख़ के एक महीने बाद तक ही रहता है, फिर अपने आप हट जाता है। बुकिंग और बिल का रिकॉर्ड हिसाब-किताब और क़ानूनी ज़रूरत के लिए रखा जाता है।"]],
+["5. आपके विकल्प",["अपनी जानकारी सुधारने या हटवाने के लिए WhatsApp पर संदेश करें या "+MAIL+" पर ईमेल करें।"]],
+["6. रिफ़ंड और कैंसिलेशन पॉलिसी",["रिफ़ंड कैसे मिलता है: रिफ़ंड भुगतान की कड़ी के हिसाब से आता है। एयरलाइन पार्टनर को पेमेंट करती है, पार्टनर एजेंट को, और उसके बाद SMART TRAVELS को मिलता है। हमारे अकाउंट में पैसा आने के बाद ही ग्राहक को रिफ़ंड किया जाएगा; उससे पहले रिफ़ंड जारी नहीं हो सकता।","एयरलाइन द्वारा कैंसिल बुकिंग: अगर एयरलाइन कोई टिकट (PNR) कैंसिल करती है, तो एयरलाइन जितना रिफ़ंड दे, उतना ही, हमें मिलने के बाद, हमारा कन्वीनियंस चार्ज काटकर ग्राहक को मिलेगा।","ग्राहक द्वारा कैंसिलेशन: पहले एयरलाइन का फ़ेयर रूल और कैंसिलेशन चार्ज लगेगा, फिर हमारी कन्वीनियंस फ़ीस कटेगी। बची हुई अंतिम रकम हमें मिलने के बाद ग्राहक को रिफ़ंड होगी।","रकम और समय: रिफ़ंड की रकम और समय एयरलाइन और हमारे पार्टनर पर निर्भर है, इन पर हमारा कोई नियंत्रण नहीं है।","नई बुकिंग: अगर आपको फिर भी यात्रा करनी है तो नई बुकिंग करनी होगी और उसका पूरा पेमेंट देना होगा।"]]
+],
+bn:[
+["1. আমরা কী তথ্য নিই",["আপনার নাম, মোবাইল নম্বর, ইমেল এবং আপনার দেওয়া অন্যান্য যোগাযোগের তথ্য।","আপনাকে পরিষেবা দিতে প্রয়োজনীয় বুকিং তথ্য, যেমন যাত্রীর নাম, PNR, ভ্রমণের তারিখ, বিল ও পেমেন্ট রেফারেন্স।"]],
+["2. কেন এই তথ্য নিই",["আপনার জিজ্ঞাসা বা বুকিং নিয়ে আপনার সঙ্গে যোগাযোগ করতে।","বুকিং কনফার্মেশন, বিল, E-Ticket ও ভ্রমণের আপডেট পাঠাতে।","কাস্টমার পোর্টালে আপনার বুকিংয়ের অবস্থা হালনাগাদ রাখতে।","ইমেল OTP দিয়ে পরিচয় যাচাই করতে এবং লগইনের পর আপনার নিজের বুকিং, বিল, রসিদ ও E-Ticket দেখাতে।"]],
+["3. তথ্য শেয়ার",["আমরা আপনার তথ্য বিক্রি করি না।","বুকিং সম্পূর্ণ করতে প্রয়োজন হলে, অথবা আইনের প্রয়োজনে, শুধু এয়ারলাইন ও পরিষেবা প্রদানকারীর সঙ্গে তথ্য শেয়ার করা হয়।"]],
+["4. নিরাপত্তা ও সংরক্ষণ",["পাসওয়ার্ড কখনও পড়ার মতো আকারে জমা হয় না, আর প্রত্যেক গ্রাহক শুধু নিজের বুকিং দেখতে পান।","E-Ticket PDF ভ্রমণের তারিখের এক মাস পর পর্যন্তই পোর্টালে থাকে, তারপর নিজে থেকেই মুছে যায়। বুকিং ও বিলের রেকর্ড হিসাব ও আইনি প্রয়োজনে রাখা হয়।"]],
+["5. আপনার পছন্দ",["তথ্য সংশোধন বা মুছতে WhatsApp-এ মেসেজ করুন বা "+MAIL+" এ ইমেল করুন।"]],
+["6. রিফান্ড ও বাতিলের নীতি",["রিফান্ড কীভাবে হয়: রিফান্ড পেমেন্টের ধাপ অনুসারে আসে। এয়ারলাইন পার্টনারকে দেয়, পার্টনার এজেন্টকে দেয়, তারপর SMART TRAVELS পায়। আমাদের অ্যাকাউন্টে টাকা আসার পরেই গ্রাহককে রিফান্ড করা হবে; তার আগে রিফান্ড দেওয়া সম্ভব নয়।","এয়ারলাইন বাতিল করলে: এয়ারলাইন কোনও টিকিট (PNR) বাতিল করলে, এয়ারলাইন যতটা রিফান্ড দেবে ততটাই, আমরা পাওয়ার পর, আমাদের কনভিনিয়েন্স চার্জ কেটে গ্রাহক পাবেন।","গ্রাহকের বাতিলের অনুরোধ: প্রথমে এয়ারলাইনের ফেয়ার রুল ও ক্যান্সেলেশন চার্জ প্রযোজ্য হবে, তারপর আমাদের কনভিনিয়েন্স ফি কাটা হবে। অবশিষ্ট চূড়ান্ত অঙ্ক আমরা পাওয়ার পর গ্রাহককে রিফান্ড করা হবে।","পরিমাণ ও সময়: রিফান্ডের পরিমাণ ও সময় এয়ারলাইন ও আমাদের পার্টনারের উপর নির্ভর করে; এতে আমাদের নিয়ন্ত্রণ নেই।","নতুন বুকিং: তবুও ভ্রমণ করতে চাইলে নতুন বুকিং করতে হবে এবং তার পুরো মূল্য দিতে হবে।"]]
+]};
+function renderPv(){const d=PV[L]||PV.en,b=$("pvBody");b.textContent="";d.forEach(([h,items])=>{b.appendChild(E("h4",0,h));const u=E("ul");items.forEach(t=>u.appendChild(E("li",0,t)));b.appendChild(u)})}
 let MY=null, myTab="up";
 const E=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const dayT=n=>n?new Date(n).toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric",timeZone:"Asia/Kolkata"}):"-";
