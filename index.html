@@ -191,6 +191,16 @@ section{padding:60px 0}
 .pf-head{display:flex;gap:16px;align-items:center;margin-bottom:18px}.pf-av{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1405;display:grid;place-items:center;font:700 28px 'Playfair Display',serif;flex:none}.pf-id{color:var(--mute);overflow-wrap:anywhere}.pf-id .title{margin:0 0 4px;color:var(--gold2)}
 .pf-sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}.pf-sum div{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px}.pf-sum small{display:block;color:var(--mute);font-size:12px}.pf-sum b{font-size:19px}
 .pf-next{margin-bottom:14px;color:var(--gold2)}.pf-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.pf-tabs button{border:1px solid var(--line);background:transparent;color:var(--mute);border-radius:999px;padding:9px 16px;font:600 14px inherit;font-family:inherit;cursor:pointer}.pf-tabs button.on{border-color:var(--gold);color:var(--gold2);background:var(--panel)}
+body.acopen{overflow:hidden}
+#my{position:fixed;inset:0;z-index:80;overflow:auto;-webkit-overflow-scrolling:touch;background:radial-gradient(900px 420px at 80% -10%,#2a2111 0,transparent 60%),var(--bg);padding:0 0 48px}
+.acbar{position:sticky;top:0;z-index:5;background:rgba(8,8,10,.93);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:10px 0;padding-top:calc(10px + env(safe-area-inset-top,0px))}
+.acbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:10px}.acbar b{font-family:'Playfair Display',serif;color:var(--gold2);font-size:17px}.acbar span{display:flex;gap:8px}
+#my>.wrap{padding-top:22px;max-width:960px}
+.achero{background:linear-gradient(135deg,#1e1909,#111114);border:1px solid var(--gold);border-radius:22px;padding:20px;box-shadow:0 10px 40px #0008}
+.pf-sum div{border-top:3px solid var(--gold)}
+.pf-next{background:var(--panel);border:1px dashed var(--gold);border-radius:12px;padding:10px 14px}.pf-next:empty{display:none}
+.pf-tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.pf-tabs button{white-space:nowrap}
+.pf-card{transition:border-color .2s}.pf-card:hover{border-color:var(--gold)}
 .pf-list{display:grid;gap:12px}.pf-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px;overflow-wrap:anywhere}.pf-card h4{font-size:16px;margin-bottom:4px}.pf-card p{color:var(--mute);font-size:14px}.pf-card .row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
 .tag{display:inline-block;border-radius:999px;padding:3px 11px;font-size:12px;font-weight:700}.t-paid{background:#12361f;color:#6ee59a}.t-part{background:#3a2e0e;color:#f0cf7a}.t-due{background:#3b1414;color:#ff8f8f}.pf-card .btn{margin-top:10px;margin-right:8px}
 @media print{body>*:not(#billPrint){display:none!important}#billPrint{display:block!important}}
@@ -209,11 +219,11 @@ section{padding:60px 0}
 </div></header>
 
 <main id="top">
-<section id="my" style="display:none"><div class="wrap">
-  <div class="pf-head"><div class="pf-av" id="pfAv"></div><div class="pf-id"><h2 class="title" id="pfName"></h2><div id="pfPhone"></div><div id="pfEmail"></div></div></div>
+<section id="my" style="display:none"><div class="acbar"><div class="wrap"><b>SMART TRAVELS™ &nbsp;•&nbsp; My account</b><span><button class="btn b-out sm" id="acBack" type="button">← Website</button><button class="btn b-out sm" id="acOut" type="button">Logout</button></span></div></div><div class="wrap">
+  <div class="pf-head achero"><div class="pf-av" id="pfAv"></div><div class="pf-id"><h2 class="title" id="pfName"></h2><div id="pfPhone"></div><div id="pfEmail"></div></div></div>
   <div class="pf-sum" id="pfSum"></div>
   <div class="pf-next" id="pfNext"></div>
-  <div class="pf-tabs"><button type="button" data-t="up" class="on">Upcoming journeys</button><button type="button" data-t="past">Past journeys</button><button type="button" data-t="rc">Receipts</button></div>
+  <div class="pf-tabs"><button type="button" data-t="up" class="on">Upcoming journeys</button><button type="button" data-t="past">Past journeys</button><button type="button" data-t="rc">Receipts</button><button type="button" data-t="et">E-Tickets</button></div>
   <div id="myList" class="pf-list"></div>
   <a class="btn b-wa sm" data-wa href="#" target="_blank" rel="noopener" style="margin-top:18px">WhatsApp us</a>
 </div></section>
@@ -463,7 +473,7 @@ document.addEventListener("click",e=>{
   if(e.target.matches("[data-close]")||e.target.classList.contains("modal"))document.querySelectorAll(".modal").forEach(m=>m.classList.remove("open"));
 });
 document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".modal").forEach(m=>m.classList.remove("open"))});
-$("yr").textContent=new Date().getFullYear();
+$("yr").textContent="2025–26";
 $("pvBtn").onclick=()=>$("pvModal").classList.add("open");
 $("copyMail").onclick=async()=>{try{await navigator.clipboard.writeText(MAIL)}catch(_){}; $("copyMail").textContent=tr("copied"); setTimeout(()=>$("copyMail").textContent=tr("copy"),1800)};
 
@@ -565,6 +575,28 @@ function renderMy(){
       c.appendChild(E("p",0,dayT(p.createdAt)+"  •  "+(p.paymentMode||p.method||"")));if(p.utr)c.appendChild(E("p",0,"UTR: "+p.utr));list.appendChild(c)});
     if(!MY.receipts.length)list.appendChild(E("div","pf-card","No receipts yet."));return;
   }
+  if(myTab==="et"){
+    const tickets=MY.eTickets||[];
+    tickets.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+    tickets.forEach(t=>{
+      const c=E("div","pf-card"),r=E("div","row");
+      r.appendChild(E("h4",0,t.passengerName||"E-Ticket"));
+      r.appendChild(E("span","tag",t.pdfAvailable?"PDF available":"PDF removed"));c.appendChild(r);
+      c.appendChild(E("p",0,[t.airline,t.flightNumber].filter(Boolean).join(" • ")));
+      c.appendChild(E("p",0,(t.fromAirport||"-")+" → "+(t.toAirport||"-")));
+      c.appendChild(E("p",0,"Travel: "+dayT(t.travelDate)+"  •  PNR: "+(t.pnr||"-") ));
+      c.appendChild(E("p",0,"Agency reference: "+(t.ticketReference||"-")));
+      if(t.pdfAvailable){
+        const b=E("button","btn b-out sm","Download E-Ticket PDF");b.type="button";
+        b.onclick=()=>downloadETicket(t,b);c.appendChild(b);
+      }else{
+        c.appendChild(E("p",0,"PDF is removed one month after the travel date (or not synced yet). Your booking history stays here. Contact SMART TRAVELS if you need it again."));
+      }
+      list.appendChild(c);
+    });
+    if(!tickets.length)list.appendChild(E("div","pf-card","No E-Tickets linked to this customer yet."));
+    return;
+  }
   let os=MY.orders.filter(o=>myTab==="up"?(o.travelDate||0)>=t0:(o.travelDate||0)<t0);
   os.sort((a,b)=>myTab==="up"?(a.travelDate||0)-(b.travelDate||0):(b.travelDate||0)-(a.travelDate||0));
   os.forEach(o=>{
@@ -583,9 +615,28 @@ function renderMy(){
   });
   if(!os.length)list.appendChild(E("div","pf-card",myTab==="up"?"No upcoming journeys.":"No past journeys."));
 }
+async function downloadETicket(t,btn){
+  if(btn){btn.disabled=true;}
+  try{
+    const z=await api("/eticket/download",{ticketId:t.ticketId},localStorage.getItem("st_t"));
+    const raw=atob(z.pdfBase64||"");const bytes=new Uint8Array(raw.length);
+    for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
+    const url=URL.createObjectURL(new Blob([bytes],{type:"application/pdf"}));
+    const a=document.createElement("a");a.href=url;
+    a.download=(z.fileName||("SMART-TRAVELS-"+(t.ticketReference||"ETicket")+".pdf")).replace(/[^A-Za-z0-9._-]/g,"_");
+    document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+  }catch(e){alert("Could not download this E-Ticket. It may have expired. Please try again or contact SMART TRAVELS.")}
+  if(btn){btn.disabled=false;}
+}
+function openAcct(){const b=$("my");if(b.style.display==="none")history.pushState({ac:1},"");b.style.display="";document.body.classList.add("acopen");b.scrollTop=0}
+function closeAcct(){$("my").style.display="none";document.body.classList.remove("acopen")}
+$("acBack").onclick=()=>{if(history.state&&history.state.ac)history.back();else closeAcct()};
+$("acOut").onclick=()=>$("logoutBtn").click();
+addEventListener("popstate",closeAcct);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("my").style.display!=="none")$("acBack").click()});
 async function loadMy(){
   const box=$("my"),t=localStorage.getItem("st_t");if(!t)return;
-  box.style.display="";$("myList").textContent="Loading…";box.scrollIntoView();
+  openAcct();$("myList").textContent="Loading…";
   try{
     const r=await api("/mybookings",{},t);if(localStorage.getItem("st_t")!==t)return;
     MY=r;const pr=r.profile||{};
@@ -605,7 +656,7 @@ document.querySelectorAll(".pf-tabs button").forEach(b=>b.onclick=()=>{myTab=b.d
 $("myBtn").onclick=loadMy;
 function session(r){localStorage.setItem("st_t",r.token);localStorage.setItem("st_n",r.name);$("authModal").classList.remove("open");$("authForm").reset();showUser();loadMy()}
 function showUser(){const n=localStorage.getItem("st_n"),on=!!(n&&localStorage.getItem("st_t"));$("userBox").style.display=on?"flex":"none";$("loginBtn").style.display=on?"none":"";$("userName").textContent=on?tr("hello")+", "+n:""}
-$("logoutBtn").onclick=async()=>{const t=localStorage.getItem("st_t");localStorage.removeItem("st_t");localStorage.removeItem("st_n");$("my").style.display="none";$("myList").textContent="";showUser();if(t&&WORKER_URL)api("/logout",{},t).catch(()=>{})};
+$("logoutBtn").onclick=async()=>{const t=localStorage.getItem("st_t");localStorage.removeItem("st_t");localStorage.removeItem("st_n");closeAcct();$("myList").textContent="";showUser();if(t&&WORKER_URL)api("/logout",{},t).catch(()=>{})};
 (async()=>{const t=localStorage.getItem("st_t");if(t&&WORKER_URL){try{const r=await api("/me",{},t);localStorage.setItem("st_n",r.name)}catch(x){if(x.message==="cred"){localStorage.removeItem("st_t");localStorage.removeItem("st_n")}}}showUser()})();
 
 if(matchMedia("(prefers-reduced-motion: reduce)").matches){const p=document.getElementById("plane");if(p)p.style.display="none"}
@@ -627,35 +678,24 @@ render();
 /**
  * SMART TRAVELS – backend (Cloudflare Worker, free plan)
  *
- * One small server for the website:
  *   POST /enquiry     enquiry form  -> email to your inbox (Brevo)
- *   POST /otp/send    6-digit OTP to the customer's email, sent from noreply@ (Brevo)
+ *   POST /otp/send    6-digit OTP to the customer's email (Brevo)
  *   POST /signup      create account after OTP is verified
  *   POST /login       email + password -> session token
  *   POST /reset       forgot password: OTP + new password
  *   POST /me          who is logged in (token)
  *   POST /logout      end the session
- *   POST /mybookings  the logged-in customer's own bookings (read from the Drive JSON)
+ *   POST /mybookings  logged-in customer's own bookings (Drive JSON via Supabase)
+ *   POST /eticket/download  one E-Ticket PDF of the logged-in customer (only before expiry)
  *
- * Extra secrets for /mybookings: GDRIVE_CLIENT_EMAIL, GDRIVE_PRIVATE_KEY, GDRIVE_FILE_ID
- *
- * Accounts, OTPs and sessions are saved in Cloudflare KV (free).
- * Passwords: the browser stretches the password first (PBKDF2, 100,000 rounds),
- * the server stores only a salted hash of that – the real password never reaches this server.
- *
- * ---- SETTINGS (Worker > Settings) ------------------------------------------
- * Binding  (Bindings > Add > KV namespace)
- *   ST_KV            your KV namespace (any name for the namespace, variable name must be ST_KV)
- * Secrets  (Variables and Secrets > type "Secret")
- *   BREVO_API_KEY    Brevo API key (starts with xkeysib-)
- *   SECRET_SALT      any long random text (40+ characters). Make it once, never share, never change.
- * Text variables
- *   ALLOWED_ORIGIN   https://smarttravels24.in         (your website, no slash at the end)
- *   OTP_SENDER       noreply@smarttravels24.in          (verified sender in Brevo)
- *   TO_EMAIL         info.smarttravels24@gmail.com      (where enquiries should arrive)
- *   ENQUIRY_SENDER   (optional) leave empty to send enquiries from OTP_SENDER too
- * ---------------------------------------------------------------------------
+ * Settings (Worker > Settings)
+ * Binding:  ST_KV (KV namespace)
+ * Secrets:  BREVO_API_KEY, SECRET_SALT, WORKER_SHARED_SECRET
+ * Variables: ALLOWED_ORIGIN, OTP_SENDER, TO_EMAIL, GDRIVE_FILE_ID,
+ *            ENQUIRY_SENDER (optional)
  */
+
+const SUPABASE_FN_URL = "https://rafklfylgsonupwnbadr.supabase.co/functions/v1/sync-drive-data";
 
 const enc = new TextEncoder();
 const hex = (buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
@@ -701,11 +741,13 @@ export default {
         case "/login": return await login(env, body, ip, reply, fail);
         case "/reset": return await resetPassword(env, body, ip, reply, fail);
         case "/mybookings": return await myBookings(env, request, reply, fail);
+        case "/eticket/download": return await downloadETicket(env, request, body, reply, fail);
         case "/me": return await me(env, request, reply, fail);
         case "/logout": return await logout(env, request, reply);
         default: return fail("not_found", 404);
       }
     } catch (e) {
+      console.error("ERR", path, e && e.message);
       return fail("server", 500);
     }
   },
@@ -713,7 +755,6 @@ export default {
 
 /* ---------- helpers ---------- */
 
-// Counts attempts in KV. Returns false when the limit is reached.
 async function hit(env, key, limit, ttl) {
   const n = parseInt((await env.ST_KV.get(key)) || "0", 10);
   if (n >= limit) return false;
@@ -753,7 +794,7 @@ async function verifyOtp(env, email, purpose, code) {
 
 /* ---------- enquiry form ---------- */
 async function enquiry(env, b, ip, reply, fail) {
-  if (b.website) return reply({ ok: true });                       // hidden field: bots only
+  if (b.website) return reply({ ok: true });
   if (!(await hit(env, "rl:enq:" + ip, 10, 3600))) return fail("rate", 429);
   const name = clean(b.name, 80), phone = clean(b.phone, 20), email = clean(b.email, 120), service = clean(b.service, 80);
   const message = String(b.message ?? "").trim().slice(0, 1000);
@@ -784,7 +825,7 @@ async function sendOtp(env, b, ip, reply, fail) {
 
   const exists = !!(await env.ST_KV.get(userKey(email)));
   if (purpose === "signup" && exists) return fail("exists", 409);
-  if (purpose === "reset" && !exists) { await env.ST_KV.put("cd:" + email, "1", { expirationTtl: 60 }); return reply({ ok: true }); } // do not reveal whether the email exists
+  if (purpose === "reset" && !exists) { await env.ST_KV.put("cd:" + email, "1", { expirationTtl: 60 }); return reply({ ok: true }); }
 
   const code = otp6();
   await env.ST_KV.put(`otp:${purpose}:${email}`, JSON.stringify({ h: await sha256(`${code}:${email}:${purpose}:${env.SECRET_SALT}`), tries: 0 }), { expirationTtl: 600 });
@@ -842,24 +883,31 @@ async function resetPassword(env, b, ip, reply, fail) {
   if (!user || !(await verifyOtp(env, email, "reset", b.otp))) return fail("otp", 401);
   user.salt = randHex(16);
   user.hash = await passHash(env, user.salt, key);
-  user.ver = (user.ver || 1) + 1;                                  // logs out all old sessions
+  user.ver = (user.ver || 1) + 1;
   await env.ST_KV.put(userKey(email), JSON.stringify(user));
   return reply({ ok: true });
 }
 
-/* ---------- My bookings (Google Drive, service account) ---------- */
+/* ---------- My bookings (Drive JSON via Supabase function) ---------- */
 async function driveJson(env) {
-  const b64u = (b) => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-  const part = (o) => b64u(enc.encode(JSON.stringify(o)));
-  const now = Math.floor(Date.now() / 1000);
-  const unsigned = part({ alg: "RS256", typ: "JWT" }) + "." + part({ iss: env.GDRIVE_CLIENT_EMAIL, scope: "https://www.googleapis.com/auth/drive.readonly", aud: "https://oauth2.googleapis.com/token", iat: now, exp: now + 3600 });
-  const pem = env.GDRIVE_PRIVATE_KEY.replace(/\\n|-----[^-]+-----|\s/g, "");
-  const pk = await crypto.subtle.importKey("pkcs8", Uint8Array.from(atob(pem), (c) => c.charCodeAt(0)), { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["sign"]);
-  const sig = b64u(await crypto.subtle.sign("RSASSA-PKCS1-v1_5", pk, enc.encode(unsigned)));
-  const tok = await (await fetch("https://oauth2.googleapis.com/token", { method: "POST", body: new URLSearchParams({ grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer", assertion: unsigned + "." + sig }) })).json();
-  const res = await fetch("https://www.googleapis.com/drive/v3/files/" + env.GDRIVE_FILE_ID + "?alt=media&supportsAllDrives=true", { headers: { Authorization: "Bearer " + tok.access_token } });
-  if (!res.ok) throw new Error("drive");
-  return res.json();
+  if (!env.WORKER_SHARED_SECRET) throw new Error("config: WORKER_SHARED_SECRET missing");
+  if (!env.GDRIVE_FILE_ID) throw new Error("config: GDRIVE_FILE_ID missing");
+  const res = await fetch(SUPABASE_FN_URL, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "x-worker-key": env.WORKER_SHARED_SECRET,
+      "x-worker-secret": env.WORKER_SHARED_SECRET,
+    },
+    body: JSON.stringify({ action: "download", fileId: env.GDRIVE_FILE_ID }),
+  });
+  if (!res.ok) {
+    const txt = await res.text();
+    throw new Error("drive HTTP " + res.status + " " + txt.slice(0, 300));
+  }
+  const out = await res.json();
+  if (!out.success || !out.data) throw new Error("drive bad response: " + JSON.stringify(out).slice(0, 300));
+  return out.data;
 }
 
 async function myBookings(env, request, reply, fail) {
@@ -874,18 +922,50 @@ async function myBookings(env, request, reply, fail) {
   const mine = new Set((data.customers || []).filter((c) => c.email === sess.email).map((c) => last10(c.phone)).filter((p) => p.length === 10));
   const phones = [...mine];
   const bills = (data.bills || []).filter((x) => mine.has(last10(x.phone)));
+  // E-Tickets are read from the existing Google Drive website JSON mirror.
+  // Keep metadata/history after expiry, but never return an expired PDF payload.
+  const now = Date.now();
+  const eTickets = (data.eTickets || []).filter((t) => mine.has(last10(t.customerMobile))).map((t) => {
+    const copy = { ...t };
+    // PDF bytes are NOT sent here (keeps My bookings fast); the website fetches one via /eticket/download.
+    copy.pdfAvailable = !!copy.pdfBase64 && Number(copy.expiryAt) > now;
+    delete copy.pdfBase64;
+    delete copy.pdfFileName;
+    return copy;
+  });
   return reply({
     ok: true,
     profile: { name: user.name, email: sess.email, phone: phones[0] || "" },
     orders: (data.orders || []).filter((o) => mine.has(last10(o.contact))),
     receipts: (data.paymentReceipts || []).filter((r) => mine.has(last10(r.phone))),
     bills,
+    eTickets,
   });
 }
 
 function bearer(request) {
   const h = request.headers.get("Authorization") || "";
   return h.startsWith("Bearer ") ? h.slice(7).trim() : "";
+}
+
+async function downloadETicket(env, request, b, reply, fail) {
+  const token = bearer(request);
+  if (!/^[0-9a-f]{64}$/.test(token)) return fail("cred", 401);
+  const sess = JSON.parse((await env.ST_KV.get("s:" + (await sha256(token)))) || "null");
+  const user = sess && JSON.parse((await env.ST_KV.get(userKey(sess.email))) || "null");
+  if (!sess || !user || user.ver !== sess.ver) return fail("cred", 401);
+  if (!(await hit(env, "rl:etd:" + sess.email, 30, 3600))) return fail("rate", 429);
+  const ticketId = clean(b.ticketId, 80);
+  if (!/^[A-Za-z0-9_-]{8,80}$/.test(ticketId)) return fail("bad_input");
+  const data = await driveJson(env);
+  const l10 = (v) => String(v || "").replace(/\D/g, "").slice(-10);
+  // Same rule as /mybookings: verified email -> phone saved in the app profile -> that phone's tickets only.
+  const mine = new Set((data.customers || []).filter((c) => String(c.email || "").toLowerCase() === sess.email).map((c) => l10(c.phone)).filter((p) => p.length === 10));
+  const t = (data.eTickets || []).find((x) => x.ticketId === ticketId && mine.has(l10(x.customerMobile)));
+  if (!t) return fail("not_found", 404);
+  if (!t.pdfBase64 || !Number(t.expiryAt) || Number(t.expiryAt) <= Date.now()) return fail("expired", 410);
+  const name = String("SMART-TRAVELS-" + (t.ticketReference || "ETicket") + ".pdf").replace(/[^A-Za-z0-9._-]/g, "_");
+  return reply({ ok: true, fileName: name, pdfBase64: String(t.pdfBase64) });
 }
 
 async function me(env, request, reply, fail) {
