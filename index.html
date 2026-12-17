@@ -353,7 +353,7 @@ body.acopen{overflow:hidden}
     <div><b data-i="le"></b><br><span class="em"><i data-i="lsup"></i><a href="mailto:support@smarttravels24.in">support@smarttravels24.in</a></span><span class="em"><i data-i="lmk"></i><a href="mailto:info@smarttravels24.in">info@smarttravels24.in</a></span><span class="em"><i data-i="bgt"></i><a href="mailto:info.smarttravels24@gmail.com">info.smarttravels24@gmail.com</a></span><br><a href="tel:+919093967576">+91 90939 67576</a></div>
     <div><b data-i="la"></b><br>Flat No. 02, Near Sundarpur Bus Stand, Barwan, Murshidabad, WB – 742161</div>
   </div>
-  <div class="cp"><span>© <span id="yr"></span> SMART TRAVELS™. <span data-i="rights"></span></span><button class="link" id="pvBtn" type="button" data-i="pv"></button><a class="link" href="/privacy.html">Privacy Policy</a></div>
+  <div class="cp"><span>© <span id="yr"></span> SMART TRAVELS™. <span data-i="rights"></span></span><a class="link" id="pvBtn" href="/privacy.html" data-i="pv"></a></div>
 </div></footer>
 
 <a class="fab" data-wa href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3a12 12 0 0 0-10.3 18L4 28l7.2-1.7A12 12 0 1 0 16 3z"/></svg><span data-i="fab"></span></a>
@@ -516,7 +516,7 @@ document.addEventListener("click",e=>{
 });
 document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".modal").forEach(m=>m.classList.remove("open"))});
 $("yr").textContent="2025–26";
-$("pvBtn").onclick=()=>{renderPv();$("pvModal").classList.add("open")};
+$("pvBtn").onclick=e=>{e.preventDefault();renderPv();$("pvModal").classList.add("open")};
 $("copyMail").onclick=async()=>{try{await navigator.clipboard.writeText(MAIL)}catch(_){}; $("copyMail").textContent=tr("copied"); setTimeout(()=>$("copyMail").textContent=tr("copy"),1800)};
 
 const routeOn=()=>{const i=+$("f_service").value;return i===0||i===1}; // Domestic / International flights
@@ -620,6 +620,7 @@ bn:[
 ["8. রিফান্ড অভিযোগ",["রিফান্ড সংক্রান্ত যে কোনও অভিযোগের জন্য ম্যানেজিং হেডকে ইমেল করুন: info@smarttravels24.in (প্রধান), অথবা info.smarttravels24@gmail.com (বিকল্প)।","আপনি +91 9093967576 নম্বরে WhatsApp-ও করতে পারেন (জরুরি হলে তবেই কল করবেন)।","আমরা ৪ থেকে ৭ কার্যদিবসের মধ্যে উত্তর দেব।"]]
 ]};
 Object.entries({en:"To send you offers and promotions, unless you untick the offers box (it is ticked by default). You can opt out at any time.",hi:"आपको ऑफ़र और प्रमोशन भेजने के लिए, जब तक आप ऑफ़र वाला बॉक्स न हटाएँ (यह पहले से टिक रहता है)। आप कभी भी मना कर सकते हैं।",bn:"আপনাকে অফার ও প্রচার পাঠাতে, যদি না আপনি অফার বক্সের টিক সরান (এটি আগে থেকেই টিক করা থাকে)। আপনি যেকোনো সময় বন্ধ করতে পারেন।"}).forEach(([k,t])=>PV[k]&&PV[k][1][1].push(t));
+Object.values(PV).forEach(v=>v.push(...[["Promotional messages", ["We may use the name, mobile number and email address you give us to send you our offers and travel promotions by email, WhatsApp or SMS. The offers box on our forms is ticked by default; untick it if you do not want these messages.", "You can opt out at any time by replying to the message or emailing info.smarttravels24@gmail.com. Booking-related messages will still be sent.", "We do not use Google user data for advertising."]], ["Google user data (Google Drive)", ["Our app uses Google Drive access to create and update a JSON file containing booking records (such as customer name, email, phone number, PNR, travel dates, bills and payment references).", "This file is read by our website, through our hosting and backend service providers, only to show each customer their own bookings and documents after they log in with their email address.", "We do not sell Google user data, use it for advertising or credit assessment, or use it to train AI models. It is not shared except as needed to run this service, for security, or when required by law.", "Our use and transfer of information received from Google APIs adheres to the Google API Services User Data Policy, including the Limited Use requirements.", "You can remove the app's access at any time from your Google Account permissions, and ask us to delete your data by emailing info.smarttravels24@gmail.com."]]]));
 function renderPv(){const d=PV[L]||PV.en,b=$("pvBody");b.textContent="";d.forEach(([h,items])=>{b.appendChild(E("h4",0,h));const u=E("ul");items.forEach(t=>u.appendChild(E("li",0,t)));b.appendChild(u)})}
 let MY=null, myTab="up";
 const E=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
