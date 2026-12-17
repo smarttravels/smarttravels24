@@ -234,7 +234,6 @@ body.acopen{overflow:hidden}
 .fare.ok{color:#6ee59a}.fare.no{color:#ff8f8f}.fare.no::before{content:"\2715";background:#c62828}
 .empty{border:1px dashed var(--gold);border-radius:18px;padding:34px 18px;text-align:center;color:var(--mute);animation:stUp .5s both}
 .empty b{display:block;font:700 18px 'Playfair Display',serif;color:var(--gold2);margin-bottom:6px}
-.note{margin-top:12px;border:1px dashed var(--gold);border-radius:12px;padding:12px 14px;color:var(--mute);font-size:13px;animation:stUp .5s both}
 @media(max-width:760px){
 .tbl .th{display:none}
 .tbl .tr{grid-template-columns:1fr 1fr;gap:10px 14px;padding:16px}
@@ -330,6 +329,7 @@ body.acopen{overflow:hidden}
         <div id="routeRow" style="display:none"><div class="two"><div><label for="f_from" data-i="f_from"></label><input id="f_from" maxlength="60" data-ph="ph_from" autocomplete="off"></div><div><label for="f_to" data-i="f_to"></label><input id="f_to" maxlength="60" data-ph="ph_to" autocomplete="off"></div></div><div class="two"><div><label for="f_date" data-i="f_date"></label><input id="f_date" type="date"></div><div><label for="f_pax" data-i="f_pax"></label><input id="f_pax" type="number" inputmode="numeric" min="1" max="50" value="1"></div></div></div>
         <div><label for="f_msg" data-i="fm"></label><textarea id="f_msg" maxlength="1000" data-ph="fmp"></textarea></div>
         <input class="hp" id="f_web" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="f_promo" checked style="width:auto;margin:0"><span data-i="promo"></span></label>
         <div class="msg" id="enqMsg" role="status"></div>
         <button class="btn b-wa" type="submit" data-i="fsend"></button>
         <p class="fine" data-i="ffine"></p>
@@ -353,7 +353,7 @@ body.acopen{overflow:hidden}
     <div><b data-i="le"></b><br><span class="em"><i data-i="lsup"></i><a href="mailto:support@smarttravels24.in">support@smarttravels24.in</a></span><span class="em"><i data-i="lmk"></i><a href="mailto:info@smarttravels24.in">info@smarttravels24.in</a></span><span class="em"><i data-i="bgt"></i><a href="mailto:info.smarttravels24@gmail.com">info.smarttravels24@gmail.com</a></span><br><a href="tel:+919093967576">+91 90939 67576</a></div>
     <div><b data-i="la"></b><br>Flat No. 02, Near Sundarpur Bus Stand, Barwan, Murshidabad, WB – 742161</div>
   </div>
-  <div class="cp"><span>© <span id="yr"></span> SMART TRAVELS™. <span data-i="rights"></span></span><button class="link" id="pvBtn" type="button" data-i="pv"></button></div>
+  <div class="cp"><span>© <span id="yr"></span> SMART TRAVELS™. <span data-i="rights"></span></span><button class="link" id="pvBtn" type="button" data-i="pv"></button><a class="link" href="/privacy.html">Privacy Policy</a></div>
 </div></footer>
 
 <a class="fab" data-wa href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3a12 12 0 0 0-10.3 18L4 28l7.2-1.7A12 12 0 1 0 16 3z"/></svg><span data-i="fab"></span></a>
@@ -369,6 +369,7 @@ body.acopen{overflow:hidden}
     <div id="rPass"><label for="a_pass" id="lPass"></label><input id="a_pass" type="password" minlength="8" autocomplete="current-password"></div>
     <div id="rPass2"><label for="a_pass2" data-i="apc"></label><input id="a_pass2" type="password" minlength="8" autocomplete="new-password"></div>
     <div id="rOtp"><label for="a_otp" data-i="ao"></label><input id="a_otp" inputmode="numeric" maxlength="6" autocomplete="one-time-code"></div>
+    <div id="rPromo"><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="a_promo" checked style="width:auto;margin:0"><span data-i="promo"></span></label></div>
     <div class="msg" id="authMsg" role="status"></div>
     <button class="btn b-gold" id="authBtn" type="submit"></button>
     <button class="link" id="forgotBtn" type="button" data-i="af"></button>
@@ -459,6 +460,9 @@ asent:"আপনার ইমেলে ৬ অঙ্কের কোড পা�
 e_cred:"ইমেল বা পাসওয়ার্ড ভুল।",e_otp:"কোডটি ভুল বা মেয়াদ শেষ। নতুন কোড চান।",e_exists:"এই ইমেলে অ্যাকাউন্ট আগেই আছে। লগইন করুন।",e_rate:"অনেকবার চেষ্টা হয়েছে। কয়েক মিনিট অপেক্ষা করুন।",e_gen:"কিছু ভুল হয়েছে। আবার চেষ্টা করুন বা WhatsApp-এ মেসেজ করুন।",e_off:"লগইন এখনও চালু হয়নি। অনুগ্রহ করে WhatsApp-এ যোগাযোগ করুন।"}
 };
 const LI = {en:2,hi:4,bn:6};
+Object.assign(T.en,{promo:"Send me offers and travel updates"});
+Object.assign(T.hi,{promo:"मुझे ऑफ़र और ट्रैवल अपडेट भेजें"});
+Object.assign(T.bn,{promo:"আমাকে অফার ও ভ্রমণের আপডেট পাঠান"});
 Object.assign(T.en,{f_date:"Travel date *",f_pax:"Passengers *",e_date:"Please choose a valid travel date.",e_pax:"Please enter passengers (1 to 50).",lsup:"Support",lmk:"Marketing Head",bgt:"Documents & file attachments",bgd:"Send passport, photos, tickets and large files to this email:",f_from:"From (city / airport) *",f_to:"To (city / airport) *",ph_from:"e.g. Kolkata",ph_to:"e.g. Dubai",e_route:"Please enter where you are travelling from and to.",fatt:"Send documents and file attachments to:"});
 Object.assign(T.hi,{f_date:"यात्रा की तारीख़ *",f_pax:"यात्रियों की संख्या *",e_date:"कृपया सही यात्रा तारीख़ चुनें।",e_pax:"कृपया यात्रियों की संख्या लिखें (1 से 50)।",lsup:"सपोर्ट",lmk:"मार्केटिंग हेड",bgt:"दस्तावेज़ और फ़ाइल अटैचमेंट",bgd:"पासपोर्ट, फ़ोटो, टिकट और बड़ी फ़ाइलें इस ईमेल पर भेजें:",f_from:"कहाँ से (शहर / एयरपोर्ट) *",f_to:"कहाँ तक (शहर / एयरपोर्ट) *",ph_from:"जैसे कोलकाता",ph_to:"जैसे दुबई",e_route:"कृपया बताइए कि कहाँ से कहाँ तक जाना है।",fatt:"दस्तावेज़ और फ़ाइल अटैचमेंट इस ईमेल पर भेजें:"});
 Object.assign(T.bn,{f_date:"ভ্রমণের তারিখ *",f_pax:"যাত্রী সংখ্যা *",e_date:"সঠিক ভ্রমণের তারিখ বেছে নিন।",e_pax:"যাত্রী সংখ্যা লিখুন (১ থেকে ৫০)।",lsup:"সাপোর্ট",lmk:"মার্কেটিং হেড",bgt:"নথি ও ফাইল অ্যাটাচমেন্ট",bgd:"পাসপোর্ট, ছবি, টিকিট ও বড় ফাইল এই ইমেলে পাঠান:",f_from:"কোথা থেকে (শহর / বিমানবন্দর) *",f_to:"কোথায় (শহর / বিমানবন্দর) *",ph_from:"যেমন কলকাতা",ph_to:"যেমন দুবাই",e_route:"কোথা থেকে কোথায় যাবেন তা লিখুন।",fatt:"নথি ও ফাইল অ্যাটাচমেন্ট এই ইমেলে পাঠান:"});
@@ -530,7 +534,7 @@ $("enq").addEventListener("submit",e=>{
   if(isF&&(from.length<2||to.length<2)) return note(m,"e_route");
   if(isF&&(!date||date<today())) return note(m,"e_date");
   if(isF&&!(+pax>=1&&+pax<=50)) return note(m,"e_pax");
-  const text=`Hi Team, I have an enquiry.\nName: ${name}\nPhone: ${phone}\nService: ${svc}${isF?"\nFrom: "+from+"\nTo: "+to+"\nDate: "+fmt(date)+"\nPassengers: "+pax:""}${email?"\nEmail: "+email:""}${msg?"\nMessage: "+msg:""}`;
+  const text=`Hi Team, I have an enquiry.\nName: ${name}\nPhone: ${phone}\nService: ${svc}${isF?"\nFrom: "+from+"\nTo: "+to+"\nDate: "+fmt(date)+"\nPassengers: "+pax:""}${email?"\nEmail: "+email:""}${msg?"\nMessage: "+msg:""}\nOffers: ${$("f_promo").checked?"Yes":"No"}`;
   if(!window.open(wa(text),"_blank")) location.href=wa(text);
   note(m,"ok_enq","ok");
 });
@@ -552,6 +556,7 @@ function authUI(){
   $("tabIn").classList.toggle("on",mode==="in"); $("tabUp").classList.toggle("on",mode==="up");
   $("rName").style.display=mode==="up"?"":"none";
   $("rPhone").style.display=mode==="up"?"":"none";
+  $("rPromo").style.display=mode==="up"?"":"none";
   $("rPass2").style.display=(mode==="up"&&!otpSent)?"":"none";
   $("rPass").style.display=(mode==="fp"&&!otpSent)?"none":"";
   $("rOtp").style.display=otpSent?"":"none";
@@ -578,7 +583,7 @@ $("authForm").addEventListener("submit",async e=>{
   try{
     if(mode==="in"){ session(await api("/login",{email,key:await dk(pw,email)})); }
     else if(!otpSent){ await api("/otp/send",{email,purpose:mode==="up"?"signup":"reset"}); otpSent=true; authUI(); note(m,"asent","ok"); }
-    else if(mode==="up"){ session(await api("/signup",{email,name,phone,key:await dk(pw,email),otp})); }
+    else if(mode==="up"){ session(await api("/signup",{email,name,phone,key:await dk(pw,email),otp,promo:$("a_promo").checked})); }
     else { await api("/reset",{email,key:await dk(pw,email),otp}); setMode("in"); note($("authMsg"),"adone","ok"); }
   }catch(x){ note(m,"e_"+x.message); }
   btn.disabled=false;
@@ -614,6 +619,7 @@ bn:[
 ["7. গ্রাহকের দায়িত্ব",["গ্রাহককে যাত্রীর নাম ভ্রমণের নথি অনুযায়ী একদম সঠিক, এবং সঠিক মোবাইল নম্বর ও ইমেল দিতে হবে।","ভুল নাম বা ভুল যোগাযোগের তথ্য দেওয়ার পর টিকিট ইস্যু হয়ে গেলে তার সম্পূর্ণ দায় গ্রাহকের।"]],
 ["8. রিফান্ড অভিযোগ",["রিফান্ড সংক্রান্ত যে কোনও অভিযোগের জন্য ম্যানেজিং হেডকে ইমেল করুন: info@smarttravels24.in (প্রধান), অথবা info.smarttravels24@gmail.com (বিকল্প)।","আপনি +91 9093967576 নম্বরে WhatsApp-ও করতে পারেন (জরুরি হলে তবেই কল করবেন)।","আমরা ৪ থেকে ৭ কার্যদিবসের মধ্যে উত্তর দেব।"]]
 ]};
+Object.entries({en:"To send you offers and promotions, unless you untick the offers box (it is ticked by default). You can opt out at any time.",hi:"आपको ऑफ़र और प्रमोशन भेजने के लिए, जब तक आप ऑफ़र वाला बॉक्स न हटाएँ (यह पहले से टिक रहता है)। आप कभी भी मना कर सकते हैं।",bn:"আপনাকে অফার ও প্রচার পাঠাতে, যদি না আপনি অফার বক্সের টিক সরান (এটি আগে থেকেই টিক করা থাকে)। আপনি যেকোনো সময় বন্ধ করতে পারেন।"}).forEach(([k,t])=>PV[k]&&PV[k][1][1].push(t));
 function renderPv(){const d=PV[L]||PV.en,b=$("pvBody");b.textContent="";d.forEach(([h,items])=>{b.appendChild(E("h4",0,h));const u=E("ul");items.forEach(t=>u.appendChild(E("li",0,t)));b.appendChild(u)})}
 let MY=null, myTab="up";
 const E=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
@@ -652,7 +658,6 @@ function mkTable(k,rows){
       r.appendChild(d)});w.appendChild(r)});return w}
 function emptyBox(t,s){const d=E("div","empty");d.appendChild(E("b",0,t));d.appendChild(E("span",0,s||""));return d}
 function dl(label,fn){const b=E("button","btn b-out sm",label);b.type="button";b.onclick=()=>fn(b);return b}
-function removedCell(l,m){const d=E("div");d.appendChild(E("span","tag t-due",l));if(m){const a=E("a","btn b-wa sm","Contact support");a.target="_blank";a.rel="noopener";a.href=wa(m);a.style.marginTop="8px";d.appendChild(a)}return d}
 function fareMark(f){if(!f)return"-";return E("span","fare "+(f==="REFUNDABLE"?"ok":"no"),f==="REFUNDABLE"?"Refundable":"Non-Refundable")}
 function statusTag(o){const due=dueOf(o);return E("span","tag "+(due<=0.009?"t-paid":(o.paymentReceived>0?"t-part":"t-due")),due<=0.009?"Paid":(o.paymentReceived>0?"Partial":"Due"))}
 function countUp(el,to,fmt){const f=fmt||(x=>String(Math.round(x)));if(matchMedia("(prefers-reduced-motion:reduce)").matches||!to){el.textContent=f(to);return}
@@ -660,7 +665,7 @@ function countUp(el,to,fmt){const f=fmt||(x=>String(Math.round(x)));if(matchMedi
 function renderMy(){
   const list=$("myList");list.textContent="";const t0=startToday();
   const ups=MY.orders.filter(o=>(o.travelDate||0)>=t0),pasts=MY.orders.filter(o=>(o.travelDate||0)<t0);
-  const invs=(MY.bills||[]).slice(),tickets=(MY.eTickets||[]).slice().sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+  const invs=(MY.bills||[]).filter(b=>b.pdfAvailable),tickets=(MY.eTickets||[]).slice().sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
   const cnt={up:ups.length,past:pasts.length,rc:MY.receipts.length,et:tickets.length,inv:invs.length};
   document.querySelectorAll(".pf-tabs button").forEach(b=>{b.classList.toggle("on",b.dataset.t===myTab);const em=b.querySelector("em");if(em)em.textContent=cnt[b.dataset.t]});
   if(myTab==="rc"){
@@ -670,15 +675,13 @@ function renderMy(){
   if(myTab==="inv"){
     invs.sort((a,b)=>(b.billDate||0)-(a.billDate||0));
     if(!invs.length)return list.appendChild(emptyBox("No invoices available","An invoice appears here after SMART TRAVELS generates it, and is removed one month after the travel date."));
-    list.appendChild(mkTable("inv",invs.map(b=>[["Invoice "+b.billNo],dayT(b.billDate),b.passengerName,[b.airline,b.sector].filter(Boolean).join(" • ")+(b.travelDate?" • "+dayT(b.travelDate):""),b.pdfAvailable?dl("Download PDF",x=>downloadInvoice(b,x)):removedCell("Bill removed","Hi Team, I need a copy of my invoice "+b.billNo)])));
-    if(invs.some(b=>!b.pdfAvailable))list.appendChild(E("div","note","Disclaimer: a bill is removed from this website one month after the travel date. If you need a removed bill, please talk to SMART TRAVELS customer support."));return;
+    list.appendChild(mkTable("inv",invs.map(b=>[["Invoice "+b.billNo],dayT(b.billDate),b.passengerName,[b.airline,b.sector].filter(Boolean).join(" • ")+(b.travelDate?" • "+dayT(b.travelDate):""),dl("Download PDF",x=>downloadInvoice(b,x))])));return;
   }
   if(myTab==="et"){
-    if(!tickets.length)return list.appendChild(emptyBox("No E-Tickets yet","E-Tickets linked to your profile will appear here and are removed one month after the travel date."));
+    if(!tickets.length)return list.appendChild(emptyBox("No E-Tickets yet","E-Tickets linked to your profile will appear here."));
     list.appendChild(mkTable("et",tickets.map(t=>[[t.passengerName||"E-Ticket","Ref: "+(t.bookingRef||t.ticketReference||"-")],
       [[t.airline,t.flightNumber].filter(Boolean).join(" • "),t.cabin||"Economy"],(t.fromAirport||"-")+" → "+(t.toAirport||"-"),dayT(t.travelDate),t.pnr,fareMark(t.fareType),
-      t.pdfAvailable?dl("Download E-Ticket",x=>downloadETicket(t,x)):removedCell("Ticket removed","Hi Team, I need a copy of my E-Ticket "+(t.bookingRef||t.ticketReference||""))])));
-    if(tickets.some(t=>!t.pdfAvailable))list.appendChild(E("div","note","Disclaimer: an E-Ticket is removed from this website one month after the travel date. If you need a removed E-Ticket, please talk to SMART TRAVELS customer support."));return;
+      t.pdfAvailable?dl("Download E-Ticket",x=>downloadETicket(t,x)):E("small",0,"PDF removed after 1 month. Contact SMART TRAVELS if needed.")])));return;
   }
   const os=(myTab==="up"?ups:pasts).slice().sort((a,b)=>myTab==="up"?(a.travelDate||0)-(b.travelDate||0):(b.travelDate||0)-(a.travelDate||0));
   if(!os.length)return list.appendChild(emptyBox(myTab==="up"?"No upcoming journeys":"No past journeys",myTab==="up"?"Your next trip will show up here.":"Completed journeys will be kept here."));
@@ -755,456 +758,7 @@ tick(); setInterval(tick,1000);
 render();
 </script>
 
-<!-- ============ इसी फ़ाइल में बाकी सब कुछ (पेज पर नहीं दिखता) ============
- नीचे दो हिस्से हैं: (1) worker.js का पूरा कोड, (2) सेटअप गाइड।
- इन्हें कॉपी करके Cloudflare Worker में पेस्ट करें / पढ़ें। ऊपर वेबसाइट की सेटिंग `<script>` की पहली लाइनों में हैं (WORKER_URL, WHATSAPP, MAIL)।
- ============================================================== -->
-<script type="text/plain" id="worker-js">
-/**
- * SMART TRAVELS – backend (Cloudflare Worker, free plan)
- *
- *   POST /enquiry     enquiry form  -> email to your inbox (Brevo)
- *   POST /otp/send    6-digit OTP to the customer's email (Brevo)
- *   POST /signup      create account after OTP is verified
- *   POST /login       email + password -> session token
- *   POST /reset       forgot password: OTP + new password
- *   POST /me          who is logged in (token)
- *   POST /logout      end the session
- *   POST /mybookings  logged-in customer's own bookings (Drive JSON via Supabase)
- *   POST /eticket/download  one E-Ticket PDF of the logged-in customer (only before expiry)
- *   POST /invoice/download  one Invoice PDF of the logged-in customer (only before expiry)
- *
- * Settings (Worker > Settings)
- * Binding:  ST_KV (KV namespace)
- * Secrets:  BREVO_API_KEY, SECRET_SALT, WORKER_SHARED_SECRET
- * Variables: ALLOWED_ORIGIN, OTP_SENDER, TO_EMAIL, GDRIVE_FILE_ID,
- *            ENQUIRY_SENDER (optional)
- */
 
-const SUPABASE_FN_URL = "https://rafklfylgsonupwnbadr.supabase.co/functions/v1/sync-drive-data";
-
-const enc = new TextEncoder();
-const hex = (buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
-const sha256 = async (s) => hex(await crypto.subtle.digest("SHA-256", enc.encode(s)));
-const randHex = (n) => { const a = new Uint8Array(n); crypto.getRandomValues(a); return hex(a); };
-const otp6 = () => { const a = new Uint32Array(1); let x; do { crypto.getRandomValues(a); x = a[0]; } while (x >= 4294000000); return String(x % 1000000).padStart(6, "0"); };
-const safeEq = (a, b) => { if (a.length !== b.length) return false; let r = 0; for (let i = 0; i < a.length; i++) r |= a.charCodeAt(i) ^ b.charCodeAt(i); return r === 0; };
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const KEY_RE = /^[0-9a-f]{64}$/;
-const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const clean = (v, n) => String(v ?? "").replace(/[\u0000-\u001f\u007f]+/g, " ").trim().slice(0, n);
-
-export default {
-  async fetch(request, env) {
-    const origin = request.headers.get("Origin") || "";
-    const allowed = (env.ALLOWED_ORIGIN || "").replace(/\/$/, "");
-    const okOrigin = origin === allowed || origin === allowed.replace("://", "://www.");
-    const cors = {
-      "Access-Control-Allow-Origin": okOrigin ? origin : allowed,
-      "Access-Control-Allow-Methods": "POST, OPTIONS",
-      "Access-Control-Allow-Headers": "Content-Type, Authorization",
-      "Vary": "Origin",
-    };
-    const reply = (obj, status = 200) =>
-      new Response(JSON.stringify(obj), { status, headers: { ...cors, "Content-Type": "application/json", "Cache-Control": "no-store" } });
-    const fail = (error, status = 400) => reply({ ok: false, error }, status);
-
-    if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
-    if (request.method !== "POST") return fail("method", 405);
-    if (!okOrigin) return fail("forbidden", 403);
-    if (!env.ST_KV || !env.BREVO_API_KEY || !env.SECRET_SALT) return fail("server", 500);
-
-    const path = new URL(request.url).pathname.replace(/\/+$/, "");
-    let body;
-    try { body = await request.json(); } catch { return fail("bad_input"); }
-    const ip = request.headers.get("CF-Connecting-IP") || "0";
-
-    try {
-      switch (path) {
-        case "/enquiry": return await enquiry(env, body, ip, reply, fail);
-        case "/otp/send": return await sendOtp(env, body, ip, reply, fail);
-        case "/signup": return await signup(env, body, ip, reply, fail);
-        case "/login": return await login(env, body, ip, reply, fail);
-        case "/reset": return await resetPassword(env, body, ip, reply, fail);
-        case "/mybookings": return await myBookings(env, request, reply, fail);
-        case "/eticket/download": return await downloadETicket(env, request, body, reply, fail);
-        case "/invoice/download": return await downloadInvoice(env, request, body, reply, fail);
-        case "/me": return await me(env, request, reply, fail);
-        case "/logout": return await logout(env, request, reply);
-        default: return fail("not_found", 404);
-      }
-    } catch (e) {
-      console.error("ERR", path, e && e.message);
-      return fail("server", 500);
-    }
-  },
-};
-
-/* ---------- helpers ---------- */
-
-async function hit(env, key, limit, ttl) {
-  const n = parseInt((await env.ST_KV.get(key)) || "0", 10);
-  if (n >= limit) return false;
-  await env.ST_KV.put(key, String(n + 1), { expirationTtl: ttl });
-  return true;
-}
-
-async function brevo(env, payload) {
-  const res = await fetch("https://api.brevo.com/v3/smtp/email", {
-    method: "POST",
-    headers: { "api-key": env.BREVO_API_KEY, "Content-Type": "application/json", Accept: "application/json" },
-    body: JSON.stringify(payload),
-  });
-  return res.ok;
-}
-
-const userKey = (email) => "u:" + email;
-const passHash = (env, salt, key) => sha256(salt + ":" + key + ":" + env.SECRET_SALT);
-
-async function newSession(env, email, ver) {
-  const token = randHex(32);
-  await env.ST_KV.put("s:" + (await sha256(token)), JSON.stringify({ email, ver }), { expirationTtl: 60 * 60 * 24 * 30 });
-  return token;
-}
-
-async function verifyOtp(env, email, purpose, code) {
-  const k = `otp:${purpose}:${email}`;
-  const rec = JSON.parse((await env.ST_KV.get(k)) || "null");
-  if (!rec || !/^\d{6}$/.test(String(code))) return false;
-  if (rec.tries >= 5) { await env.ST_KV.delete(k); return false; }
-  const h = await sha256(`${code}:${email}:${purpose}:${env.SECRET_SALT}`);
-  if (safeEq(h, rec.h)) { await env.ST_KV.delete(k); return true; }
-  rec.tries += 1;
-  await env.ST_KV.put(k, JSON.stringify(rec), { expirationTtl: 600 });
-  return false;
-}
-
-/* ---------- enquiry form ---------- */
-async function enquiry(env, b, ip, reply, fail) {
-  if (b.website) return reply({ ok: true });
-  if (!(await hit(env, "rl:enq:" + ip, 10, 3600))) return fail("rate", 429);
-  const name = clean(b.name, 80), phone = clean(b.phone, 20), email = clean(b.email, 120), service = clean(b.service, 80);
-  const message = String(b.message ?? "").trim().slice(0, 1000);
-  if (name.length < 2 || phone.replace(/\D/g, "").length < 10) return fail("bad_input");
-  const emailOk = EMAIL_RE.test(email);
-  const html =
-    `<h2>New enquiry – SMART TRAVELS website</h2>` +
-    `<p><b>Name:</b> ${esc(name)}<br><b>Phone:</b> ${esc(phone)}<br><b>Email:</b> ${emailOk ? esc(email) : "-"}<br><b>Service:</b> ${esc(service)}</p>` +
-    `<p><b>Message:</b><br>${esc(message || "-").replace(/\n/g, "<br>")}</p>`;
-  const payload = {
-    sender: { name: "SMART TRAVELS Website", email: env.ENQUIRY_SENDER || env.OTP_SENDER },
-    to: [{ email: env.TO_EMAIL, name: "SMART TRAVELS Support" }],
-    subject: `New enquiry: ${service} – ${name}`,
-    htmlContent: html,
-  };
-  if (emailOk) payload.replyTo = { email, name };
-  return (await brevo(env, payload)) ? reply({ ok: true }) : fail("server", 502);
-}
-
-/* ---------- OTP ---------- */
-async function sendOtp(env, b, ip, reply, fail) {
-  const email = clean(b.email, 120).toLowerCase();
-  const purpose = b.purpose === "reset" ? "reset" : b.purpose === "signup" ? "signup" : "";
-  if (!EMAIL_RE.test(email) || !purpose) return fail("bad_input");
-  if (!(await hit(env, "rl:otpip:" + ip, 20, 3600))) return fail("rate", 429);
-  if (await env.ST_KV.get("cd:" + email)) return fail("cooldown", 429);
-  if (!(await hit(env, "rl:otp:" + email, 5, 3600))) return fail("rate", 429);
-
-  const exists = !!(await env.ST_KV.get(userKey(email)));
-  if (purpose === "signup" && exists) return fail("exists", 409);
-  if (purpose === "reset" && !exists) { await env.ST_KV.put("cd:" + email, "1", { expirationTtl: 60 }); return reply({ ok: true }); }
-
-  const code = otp6();
-  await env.ST_KV.put(`otp:${purpose}:${email}`, JSON.stringify({ h: await sha256(`${code}:${email}:${purpose}:${env.SECRET_SALT}`), tries: 0 }), { expirationTtl: 600 });
-  await env.ST_KV.put("cd:" + email, "1", { expirationTtl: 60 });
-
-  const title = purpose === "signup" ? "Verify your email" : "Reset your password";
-  const html =
-    `<div style="font-family:Arial,sans-serif;max-width:480px;margin:auto;border:1px solid #e6dcc3;border-radius:14px;overflow:hidden">` +
-    `<div style="background:#0a0a0c;color:#e8c15a;padding:18px 22px;font-size:20px;font-weight:bold;letter-spacing:1px">SMART TRAVELS™</div>` +
-    `<div style="padding:24px 22px;color:#222"><h2 style="margin:0 0 8px">${title}</h2>` +
-    `<p style="margin:0 0 16px">Use this code to continue. It is valid for 10 minutes.</p>` +
-    `<div style="font-size:34px;letter-spacing:10px;font-weight:bold;background:#faf4e3;border:1px dashed #d4a437;border-radius:10px;text-align:center;padding:14px">${code}</div>` +
-    `<p style="margin:16px 0 0;color:#666;font-size:13px">If you did not ask for this code, please ignore this email. Never share this code with anyone.</p></div></div>`;
-  const sent = await brevo(env, {
-    sender: { name: "SMART TRAVELS", email: env.OTP_SENDER },
-    to: [{ email }],
-    replyTo: { email: env.TO_EMAIL },
-    subject: `${code} is your SMART TRAVELS verification code`,
-    htmlContent: html,
-  });
-  return sent ? reply({ ok: true }) : fail("server", 502);
-}
-
-/* ---------- accounts ---------- */
-async function signup(env, b, ip, reply, fail) {
-  const email = clean(b.email, 120).toLowerCase(), name = clean(b.name, 80), key = String(b.key || "");
-  if (!EMAIL_RE.test(email) || name.length < 2 || !KEY_RE.test(key)) return fail("bad_input");
-  if (!(await hit(env, "rl:su:" + ip, 20, 3600))) return fail("rate", 429);
-  if (await env.ST_KV.get(userKey(email))) return fail("exists", 409);
-  if (!(await verifyOtp(env, email, "signup", b.otp))) return fail("otp", 401);
-  const salt = randHex(16);
-  const user = { name, salt, hash: await passHash(env, salt, key), ver: 1, created: Date.now() };
-  await env.ST_KV.put(userKey(email), JSON.stringify(user));
-  const token = await newSession(env, email, user.ver);
-  return reply({ ok: true, token, name, email });
-}
-
-async function login(env, b, ip, reply, fail) {
-  const email = clean(b.email, 120).toLowerCase(), key = String(b.key || "");
-  if (!EMAIL_RE.test(email) || !KEY_RE.test(key)) return fail("bad_input");
-  if (!(await hit(env, "rl:li:" + email, 10, 900)) || !(await hit(env, "rl:liip:" + ip, 40, 900))) return fail("rate", 429);
-  const user = JSON.parse((await env.ST_KV.get(userKey(email))) || "null");
-  const salt = user ? user.salt : "0".repeat(32);
-  const h = await passHash(env, salt, key);
-  if (!user || !safeEq(h, user.hash)) return fail("cred", 401);
-  const token = await newSession(env, email, user.ver);
-  return reply({ ok: true, token, name: user.name, email });
-}
-
-async function resetPassword(env, b, ip, reply, fail) {
-  const email = clean(b.email, 120).toLowerCase(), key = String(b.key || "");
-  if (!EMAIL_RE.test(email) || !KEY_RE.test(key)) return fail("bad_input");
-  if (!(await hit(env, "rl:rs:" + ip, 20, 3600))) return fail("rate", 429);
-  const user = JSON.parse((await env.ST_KV.get(userKey(email))) || "null");
-  if (!user || !(await verifyOtp(env, email, "reset", b.otp))) return fail("otp", 401);
-  user.salt = randHex(16);
-  user.hash = await passHash(env, user.salt, key);
-  user.ver = (user.ver || 1) + 1;
-  await env.ST_KV.put(userKey(email), JSON.stringify(user));
-  return reply({ ok: true });
-}
-
-/* ---------- My bookings (Drive JSON via Supabase function) ---------- */
-async function driveJson(env) {
-  if (!env.WORKER_SHARED_SECRET) throw new Error("config: WORKER_SHARED_SECRET missing");
-  if (!env.GDRIVE_FILE_ID) throw new Error("config: GDRIVE_FILE_ID missing");
-  const res = await fetch(SUPABASE_FN_URL, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "x-worker-key": env.WORKER_SHARED_SECRET,
-      "x-worker-secret": env.WORKER_SHARED_SECRET,
-    },
-    body: JSON.stringify({ action: "download", fileId: env.GDRIVE_FILE_ID }),
-  });
-  if (!res.ok) {
-    const txt = await res.text();
-    throw new Error("drive HTTP " + res.status + " " + txt.slice(0, 300));
-  }
-  const out = await res.json();
-  if (!out.success || !out.data) throw new Error("drive bad response: " + JSON.stringify(out).slice(0, 300));
-  return out.data;
-}
-
-async function myBookings(env, request, reply, fail) {
-  const token = bearer(request);
-  if (!/^[0-9a-f]{64}$/.test(token)) return fail("cred", 401);
-  const sess = JSON.parse((await env.ST_KV.get("s:" + (await sha256(token)))) || "null");
-  const user = sess && JSON.parse((await env.ST_KV.get(userKey(sess.email))) || "null");
-  if (!user || user.ver !== sess.ver) return fail("cred", 401);
-  const data = await driveJson(env);
-  // Match by the OTP-verified email -> phone saved in the app. The phone typed at signup is NOT trusted.
-  const last10 = (v) => String(v || "").replace(/\D/g, "").slice(-10);
-  const mine = new Set((data.customers || []).filter((c) => c.email === sess.email).map((c) => last10(c.phone)).filter((p) => p.length === 10));
-  const phones = [...mine];
-  // Invoices: only the ones generated in the app and still before expiry. PDF bytes are NOT sent here;
-  // the website fetches one via /invoice/download.
-  const nowMs = Date.now();
-  const bills = (data.bills || []).filter((x) => mine.has(last10(x.phone))).map((b) => {
-    const copy = { ...b };
-    copy.pdfAvailable = !!copy.pdfBase64 && Number(copy.expiryAt) > nowMs;
-    delete copy.pdfBase64;
-    delete copy.pdfFileName;
-    return copy;
-  }).filter((b) => b.pdfAvailable);
-  // E-Tickets are read from the existing Google Drive website JSON mirror.
-  // Keep metadata/history after expiry, but never return an expired PDF payload.
-  const now = Date.now();
-  const eTickets = (data.eTickets || []).filter((t) => mine.has(last10(t.customerMobile))).map((t) => {
-    const copy = { ...t };
-    // PDF bytes are NOT sent here (keeps My bookings fast); the website fetches one via /eticket/download.
-    copy.pdfAvailable = !!copy.pdfBase64 && Number(copy.expiryAt) > now;
-    delete copy.pdfBase64;
-    delete copy.pdfFileName;
-    return copy;
-  });
-  return reply({
-    ok: true,
-    profile: { name: user.name, email: sess.email, phone: phones[0] || "" },
-    orders: (data.orders || []).filter((o) => mine.has(last10(o.contact))),
-    receipts: (data.paymentReceipts || []).filter((r) => mine.has(last10(r.phone))),
-    bills,
-    eTickets,
-  });
-}
-
-function bearer(request) {
-  const h = request.headers.get("Authorization") || "";
-  return h.startsWith("Bearer ") ? h.slice(7).trim() : "";
-}
-
-async function downloadETicket(env, request, b, reply, fail) {
-  const token = bearer(request);
-  if (!/^[0-9a-f]{64}$/.test(token)) return fail("cred", 401);
-  const sess = JSON.parse((await env.ST_KV.get("s:" + (await sha256(token)))) || "null");
-  const user = sess && JSON.parse((await env.ST_KV.get(userKey(sess.email))) || "null");
-  if (!sess || !user || user.ver !== sess.ver) return fail("cred", 401);
-  if (!(await hit(env, "rl:etd:" + sess.email, 30, 3600))) return fail("rate", 429);
-  const ticketId = clean(b.ticketId, 80);
-  if (!/^[A-Za-z0-9_-]{8,80}$/.test(ticketId)) return fail("bad_input");
-  const data = await driveJson(env);
-  const l10 = (v) => String(v || "").replace(/\D/g, "").slice(-10);
-  // Same rule as /mybookings: verified email -> phone saved in the app profile -> that phone's tickets only.
-  const mine = new Set((data.customers || []).filter((c) => String(c.email || "").toLowerCase() === sess.email).map((c) => l10(c.phone)).filter((p) => p.length === 10));
-  const t = (data.eTickets || []).find((x) => x.ticketId === ticketId && mine.has(l10(x.customerMobile)));
-  if (!t) return fail("not_found", 404);
-  if (!t.pdfBase64 || !Number(t.expiryAt) || Number(t.expiryAt) <= Date.now()) return fail("expired", 410);
-  const name = String("SMART-TRAVELS-" + (t.ticketReference || "ETicket") + ".pdf").replace(/[^A-Za-z0-9._-]/g, "_");
-  return reply({ ok: true, fileName: name, pdfBase64: String(t.pdfBase64) });
-}
-
-async function downloadInvoice(env, request, b, reply, fail) {
-  const token = bearer(request);
-  if (!/^[0-9a-f]{64}$/.test(token)) return fail("cred", 401);
-  const sess = JSON.parse((await env.ST_KV.get("s:" + (await sha256(token)))) || "null");
-  const user = sess && JSON.parse((await env.ST_KV.get(userKey(sess.email))) || "null");
-  if (!sess || !user || user.ver !== sess.ver) return fail("cred", 401);
-  if (!(await hit(env, "rl:invd:" + sess.email, 30, 3600))) return fail("rate", 429);
-  const billUuid = clean(b.billUuid, 80);
-  if (!/^[A-Za-z0-9_-]{8,80}$/.test(billUuid)) return fail("bad_input");
-  const data = await driveJson(env);
-  const l10 = (v) => String(v || "").replace(/\D/g, "").slice(-10);
-  // Same rule as /mybookings: verified email -> phone saved in the app profile -> that phone's invoices only.
-  const mine = new Set((data.customers || []).filter((c) => String(c.email || "").toLowerCase() === sess.email).map((c) => l10(c.phone)).filter((p) => p.length === 10));
-  const inv = (data.bills || []).find((x) => x.uuid === billUuid && mine.has(l10(x.phone)));
-  if (!inv) return fail("not_found", 404);
-  if (!inv.pdfBase64 || !Number(inv.expiryAt) || Number(inv.expiryAt) <= Date.now()) return fail("expired", 410);
-  const name = String("Invoice-" + (inv.billNo || "Invoice") + ".pdf").replace(/[^A-Za-z0-9._-]/g, "_");
-  return reply({ ok: true, fileName: name, pdfBase64: String(inv.pdfBase64) });
-}
-
-async function me(env, request, reply, fail) {
-  const token = bearer(request);
-  if (!/^[0-9a-f]{64}$/.test(token)) return fail("cred", 401);
-  const sess = JSON.parse((await env.ST_KV.get("s:" + (await sha256(token)))) || "null");
-  const user = sess && JSON.parse((await env.ST_KV.get(userKey(sess.email))) || "null");
-  if (!sess || !user || user.ver !== sess.ver) return fail("cred", 401);
-  return reply({ ok: true, name: user.name, email: sess.email });
-}
-
-async function logout(env, request, reply) {
-  const token = bearer(request);
-  if (/^[0-9a-f]{64}$/.test(token)) await env.ST_KV.delete("s:" + (await sha256(token)));
-  return reply({ ok: true });
-}
-</script>
-<script type="text/plain" id="setup-guide">
-# SMART TRAVELS वेबसाइट: सेटअप गाइड (सब मुफ़्त)
-
-## इस फ़ोल्डर में क्या है
-
-| फ़ाइल | काम |
-|---|---|
-| `index.html` | पूरी वेबसाइट (हिंदी, English, বাংলা) |
-| `logo.jpg`, `banner.jpg` | लोगो और बैनर (`index.html` के साथ ही रहें) |
-| `worker.js` | बैकएंड: लॉगिन, साइन-अप, OTP और पूछताछ ईमेल |
-| `SETUP.md` | यही गाइड |
-
-**ध्यान रखें:** Firebase अब नहीं चाहिए। लॉगिन और OTP सब `worker.js` से चलता है।
-
----
-
-## आपको कहाँ क्या डालना है (एक नज़र में)
-
-| क्या | कहाँ मिलेगा | कहाँ डालना है |
-|---|---|---|
-| Brevo API key (`xkeysib-…`) | Brevo → SMTP & API → API Keys | Worker → Secret `BREVO_API_KEY` |
-| कोई भी लंबा रैंडम टेक्स्ट (40+ अक्षर) | आप ख़ुद बनाएँ | Worker → Secret `SECRET_SALT` |
-| KV स्टोरेज | Cloudflare में बनाना है | Worker → Binding, नाम `ST_KV` |
-| Worker का पता | Worker बनने पर मिलता है | `index.html` में `WORKER_URL = ""` के बीच |
-
----
-
-## क़दम 1: साइट ऑनलाइन करें (Cloudflare Pages)
-
-1. https://dash.cloudflare.com पर मुफ़्त खाता बनाएँ।
-2. **Workers & Pages → Create → Pages → Upload assets** चुनें, नाम डालें (जैसे `smarttravels`)।
-3. चारों फ़ाइलें (`index.html`, `logo.jpg`, `banner.jpg`) डालकर **Deploy** दबाएँ।
-4. **Custom domains** में `smarttravels24.in` जोड़ें और Cloudflare जो DNS बदलाव बताए वह कर दें।
-
-साइट बदलनी हो तो **Create new deployment** से नई फ़ाइलें फिर अपलोड करें।
-
----
-
-## क़दम 2: Brevo से ईमेल भेजना (रोज़ 300 ईमेल मुफ़्त)
-
-1. https://www.brevo.com पर मुफ़्त खाता बनाएँ।
-2. **Senders, Domains & Dedicated IPs → Senders → Add a sender**: नाम `SMART TRAVELS`, ईमेल `noreply@smarttravels24.in`।
-3. **Domains → Add a domain → smarttravels24.in** जोड़ें। Brevo जो DNS रिकॉर्ड (SPF, DKIM) बताए, उन्हें डोमेन के DNS में डालें। इसके बिना OTP ईमेल स्पैम में जा सकते हैं।
-4. **SMTP & API → API Keys → Generate a new API key**। इस key को कभी `index.html` में न डालें।
-
-> `noreply@` पर आने वाले ईमेल कोई पढ़ेगा नहीं। इसलिए OTP ईमेल का "Reply" आपके Gmail पर जाता है।
-
----
-
-## क़दम 3: KV स्टोरेज बनाएँ (खाते, OTP, सेशन यहीं रहते हैं)
-
-1. Cloudflare → **Workers & Pages → KV → Create a namespace**। नाम कुछ भी, जैसे `smarttravels-data`।
-2. बस इतना ही। इसे Worker से अगले क़दम में जोड़ेंगे।
-
----
-
-## क़दम 4: Worker बनाएँ
-
-1. **Workers & Pages → Create → Create Worker**, नाम `smarttravels-api`, **Deploy**।
-2. **Edit code** में पुराना कोड मिटाकर `worker.js` का पूरा कोड पेस्ट करें, **Deploy**।
-3. Worker → **Settings → Bindings → Add → KV namespace**: Variable name **`ST_KV`** (बिल्कुल यही), namespace क़दम 3 वाला।
-4. Worker → **Settings → Variables and Secrets** में ये जोड़ें:
-
-| नाम | प्रकार | मान |
-|---|---|---|
-| `BREVO_API_KEY` | **Secret** | क़दम 2 की key |
-| `SECRET_SALT` | **Secret** | कोई लंबा रैंडम टेक्स्ट। एक बार बनाएँ, किसी को न दें, बाद में न बदलें |
-| `ALLOWED_ORIGIN` | Text | `https://smarttravels24.in` (अंत में `/` नहीं) |
-| `OTP_SENDER` | Text | `noreply@smarttravels24.in` |
-| `TO_EMAIL` | Text | `info.smarttravels24@gmail.com` (पूछताछ यहाँ आएगी) |
-
-5. Worker का पता (जैसे `https://smarttravels-api.आपका-नाम.workers.dev`) कॉपी करें।
-6. `index.html` में ऊपर यह लाइन खोजें और पता डालें, फिर साइट दोबारा अपलोड करें:
-
-```js
-const WORKER_URL = "https://smarttravels-api.mds-aktar019.workers.dev";
-```
-
-> अगर `www.smarttravels24.in` भी चलाते हैं तो वह अपने-आप मान्य है। टेस्ट के लिए `pages.dev` पता चाहिए तो `ALLOWED_ORIGIN` में कुछ समय के लिए वही डालें।
-
----
-
-## टेस्ट
-
-1. **साइन-अप:** Login / Sign up → Create account → नाम, ईमेल, पासवर्ड → कोड आएगा (Spam भी देखें) → कोड डालें।
-2. **लॉगिन:** पासवर्ड से (अब OTP नहीं लगेगा)।
-3. **पासवर्ड भूले:** Forgot password → कोड → नया पासवर्ड।
-4. **पूछताछ फ़ॉर्म:** WhatsApp खुलेगा और संदेश वहीं भेजा जाएगा। ईमेल सिर्फ़ लॉगिन के OTP के लिए है।
-5. फ़ोन पर तीनों भाषा के बटन देख लें।
-
----
-
-## सुरक्षा का सार
-
-- OTP 6 अंकों का, 10 मिनट चलता है, 5 ग़लत कोशिश पर रुक जाता है।
-- बार-बार OTP माँगने पर रोक है (60 सेकंड का अंतराल, घंटे में सीमा)।
-- पासवर्ड ब्राउज़र में ही 100,000 राउंड से मथा जाता है, सर्वर पर सिर्फ़ नमक लगा हैश रहता है।
-- ग्राहक सूची Cloudflare **KV** में `u:` से शुरू होने वाली एंट्री में दिखेगी।
-
-## बाद में बदलाव
-
-- **नंबर, पता, सोशल लिंक:** `index.html` में खोजें और बदलें। WhatsApp नंबर ऊपर `WHATSAPP` में भी है।
-- **सेवाएँ जोड़ना या बदलना:** `index.html` में `const S = [` वाली सूची। हर सेवा की एक लाइन है: श्रेणी, आइकन, फिर English, हिंदी, বাংলা के नाम और विवरण।
-- **रंग:** ऊपर `:root{ --gold … --bg … }` में।
-
-</script>
 <div id="billPrint"></div>
 </body>
 </html>
