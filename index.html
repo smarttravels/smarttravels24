@@ -241,16 +241,36 @@ body.acopen{overflow:hidden}
 .tbl .td:first-child{grid-column:1/-1;font-size:16px}
 .tbl .td:last-child{grid-column:1/-1}
 }
+/* ===== Admin link + mobile header ===== */
+.adm{margin-left:auto;display:inline-flex;align-items:center;gap:6px;background:#1d4ed8;color:#fff;font-weight:700;font-size:12px;padding:5px 12px;border-radius:8px;white-space:nowrap}
+.adm:hover{background:#2563eb}.adm svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2}
+.clk .wrap{height:auto;min-height:40px}
+.menu{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:none;color:var(--gold2);font-size:22px;cursor:pointer}
+footer{overflow-wrap:anywhere}
+@media(max-width:860px){
+.nav{flex-wrap:wrap;height:auto;padding:8px 0;row-gap:8px}
+.brand b{display:block;font-size:16px;white-space:nowrap}
+.menu{display:block;margin-left:auto}
+.tools{width:100%;margin:0;justify-content:space-between}
+.links{order:3;width:100%;margin:0;flex-direction:column;gap:0}
+.links.open{display:flex}.links a{padding:12px 4px;border-top:1px solid var(--line);font-size:15px}
+.lang button{min-height:40px;padding:6px 12px}
+#loginBtn{min-height:42px;font-size:13px}
+html{scroll-padding-top:160px}
+}
+@media(max-width:600px){#clkD,.clk em{display:none}.clk .wrap{justify-content:flex-start}.adm{padding:8px 12px}
+.acbar .wrap{flex-wrap:wrap}}
 </style>
 </head>
 <body>
-<header><div class="clk" role="timer" aria-label="Live time"><div class="wrap"><i class="dot"></i><span id="clkD"></span><b id="clkT">--:--:--</b><em>IST</em></div></div><div class="wrap nav">
+<header><div class="clk" role="timer" aria-label="Live time"><div class="wrap"><i class="dot"></i><span id="clkD"></span><b id="clkT">--:--:--</b><em>IST</em><a class="adm" href="https://admin.smarttravels24.in/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span data-i="adm"></span></a></div></div><div class="wrap nav">
   <a class="brand" href="#top"><img src="logo.webp" alt="SMART TRAVELS logo"><b>SMART TRAVELS™</b></a>
-  <nav class="links"><a href="#services" data-i="n1"></a><a href="#how" data-i="n2"></a><a href="#why" data-i="n3"></a><a href="#contact" data-i="n4"></a></nav>
+  <button class="menu" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+  <nav class="links" id="nav"><a href="#services" data-i="n1"></a><a href="#how" data-i="n2"></a><a href="#why" data-i="n3"></a><a href="#contact" data-i="n4"></a></nav>
   <div class="tools">
     <div class="lang" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="hi">हिं</button><button data-l="bn">বাং</button></div>
     <span class="user" id="userBox"><b id="userName"></b><button class="link" id="myBtn" type="button">My bookings</button><button class="link" id="logoutBtn" type="button" data-i="logout"></button></span>
-    <button class="btn b-out sm" id="loginBtn" type="button" data-i="login"></button>
+    <button class="btn b-gold sm" id="loginBtn" type="button" data-i="login"></button>
   </div>
 </div></header>
 
@@ -353,6 +373,7 @@ body.acopen{overflow:hidden}
     <div><b data-i="le"></b><br><span class="em"><i data-i="lsup"></i><a href="mailto:support@smarttravels24.in">support@smarttravels24.in</a></span><span class="em"><i data-i="lmk"></i><a href="mailto:info@smarttravels24.in">info@smarttravels24.in</a></span><span class="em"><i data-i="bgt"></i><a href="mailto:info.smarttravels24@gmail.com">info.smarttravels24@gmail.com</a></span><br><a href="tel:+919093967576">+91 90939 67576</a></div>
     <div><b data-i="la"></b><br>Flat No. 02, Near Sundarpur Bus Stand, Barwan, Murshidabad, WB – 742161</div>
   </div>
+  <p style="margin-top:24px;display:flex"><a class="adm" style="margin:0" href="https://admin.smarttravels24.in/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span data-i="adm"></span></a></p>
   <div class="cp"><span>© <span id="yr"></span> SMART TRAVELS™. <span data-i="rights"></span></span><a class="link" id="pvBtn" href="/privacy.html" data-i="pv"></a></div>
 </div></footer>
 
@@ -410,7 +431,7 @@ const S = [
 
 /* ===== Text ===== */
 const T = {
-en:{n1:"Services",n2:"Process",n3:"Why us",n4:"Contact",login:"Login / Sign up",logout:"Logout",
+en:{n1:"Services",n2:"Process",n3:"Why us",n4:"Contact",login:"Customer Login",adm:"Admin Login (Staff)",logout:"Logout",
 h1:"Your Journey, Our Priority",hp:"Flights, hotels, visa and immigration – every travel need handled by one trusted team. Message us on WhatsApp and get a clear answer.",wa:"Chat on WhatsApp",enq:"Send an enquiry",
 p1:"Flight Bookings",p2:"Hotel Bookings",p3:"B2B & B2C Best Deals",
 fbt:"Flight tickets: best deal and best price",fbd:"For the lowest fare and the best deal on any flight, contact us on WhatsApp.",fbb:"Get my fare on WhatsApp",
@@ -426,7 +447,7 @@ e_name:"Please enter your name.",e_phone:"Please enter a valid mobile number.",e
 at:"Your SMART TRAVELS account",ain:"Login",aup:"Create account",an:"Full name",aph:"Mobile number (10 digits)",apc:"Confirm password",e_match:"The two passwords do not match.",ae:"Email",ap:"Password (min 8 characters)",anp:"New password (min 8 characters)",ao:"6-digit code from your email",af:"Forgot password?",aback:"Back to login",asend:"Send code",aver:"Verify & create account",ares:"Reset password",
 asent:"We sent a 6-digit code to your email. It works for 10 minutes. Please check Spam too.",adone:"Password changed. Please login.",hello:"Hello",
 e_cred:"Email or password is wrong.",e_otp:"The code is wrong or expired. Ask for a new code.",e_exists:"An account with this email already exists. Please login.",e_rate:"Too many tries. Please wait a few minutes.",e_gen:"Something went wrong. Please try again or message us on WhatsApp.",e_off:"Login is not switched on yet. Please contact us on WhatsApp."},
-hi:{n1:"सेवाएँ",n2:"प्रक्रिया",n3:"हमें क्यों चुनें",n4:"संपर्क",login:"लॉगिन / साइन-अप",logout:"लॉगआउट",
+hi:{n1:"सेवाएँ",n2:"प्रक्रिया",n3:"हमें क्यों चुनें",n4:"संपर्क",login:"कस्टमर लॉगिन",adm:"एडमिन लॉगिन (स्टाफ़)",logout:"लॉगआउट",
 h1:"आपकी यात्रा, हमारी प्राथमिकता",hp:"फ़्लाइट, होटल, वीज़ा और इमिग्रेशन तक, यात्रा की हर ज़रूरत एक भरोसेमंद टीम के पास। WhatsApp पर लिखें और साफ़ जवाब पाएँ।",wa:"WhatsApp पर बात करें",enq:"पूछताछ भेजें",
 p1:"फ़्लाइट बुकिंग",p2:"होटल बुकिंग",p3:"B2B और B2C बेस्ट डील",
 fbt:"फ़्लाइट टिकट: सबसे अच्छी डील और कीमत",fbd:"किसी भी फ़्लाइट के सबसे कम किराए और बेस्ट डील के लिए WhatsApp पर संपर्क करें।",fbb:"WhatsApp पर किराया पूछें",
@@ -442,7 +463,7 @@ e_name:"कृपया अपना नाम लिखें।",e_phone:"क�
 at:"आपका SMART TRAVELS खाता",ain:"लॉगिन",aup:"खाता बनाएँ",an:"पूरा नाम",aph:"मोबाइल नंबर (10 अंक)",apc:"पासवर्ड दोबारा लिखें",e_match:"दोनों पासवर्ड एक जैसे नहीं हैं।",ae:"ईमेल",ap:"पासवर्ड (कम से कम 8 अक्षर)",anp:"नया पासवर्ड (कम से कम 8 अक्षर)",ao:"ईमेल पर आया 6 अंकों का कोड",af:"पासवर्ड भूल गए?",aback:"लॉगिन पर वापस",asend:"कोड भेजें",aver:"वेरिफ़ाई करें और खाता बनाएँ",ares:"पासवर्ड बदलें",
 asent:"हमने आपके ईमेल पर 6 अंकों का कोड भेजा है। यह 10 मिनट चलेगा। Spam भी देख लें।",adone:"पासवर्ड बदल गया। अब लॉगिन करें।",hello:"नमस्ते",
 e_cred:"ईमेल या पासवर्ड ग़लत है।",e_otp:"कोड ग़लत है या समय ख़त्म हो गया। नया कोड मँगाएँ।",e_exists:"इस ईमेल से खाता पहले से है। कृपया लॉगिन करें।",e_rate:"बहुत ज़्यादा कोशिशें हो गईं। कुछ मिनट रुकें।",e_gen:"कुछ गड़बड़ हो गई। दोबारा कोशिश करें या WhatsApp पर संदेश करें।",e_off:"लॉगिन अभी चालू नहीं है। कृपया WhatsApp पर संपर्क करें।"},
-bn:{n1:"পরিষেবা",n2:"প্রক্রিয়া",n3:"কেন আমরা",n4:"যোগাযোগ",login:"লগইন / সাইন-আপ",logout:"লগআউট",
+bn:{n1:"পরিষেবা",n2:"প্রক্রিয়া",n3:"কেন আমরা",n4:"যোগাযোগ",login:"কাস্টমার লগইন",adm:"অ্যাডমিন লগইন (স্টাফ)",logout:"লগআউট",
 h1:"আপনার যাত্রা, আমাদের অগ্রাধিকার",hp:"ফ্লাইট, হোটেল, ভিসা থেকে ইমিগ্রেশন পর্যন্ত ভ্রমণের সব প্রয়োজন এক বিশ্বস্ত টিমের হাতে। WhatsApp-এ লিখুন, পরিষ্কার উত্তর পান।",wa:"WhatsApp-এ কথা বলুন",enq:"জিজ্ঞাসা পাঠান",
 p1:"ফ্লাইট বুকিং",p2:"হোটেল বুকিং",p3:"B2B ও B2C সেরা ডিল",
 fbt:"ফ্লাইট টিকিট: সেরা ডিল ও সেরা দাম",fbd:"যেকোনো ফ্লাইটের সবচেয়ে কম ভাড়া ও সেরা ডিলের জন্য WhatsApp-এ যোগাযোগ করুন।",fbb:"WhatsApp-এ ভাড়া জানুন",
@@ -756,6 +777,10 @@ function tick(){
   $("clkD").textContent=n.toLocaleDateString(loc,{timeZone:"Asia/Kolkata",weekday:"short",day:"numeric",month:"short",year:"numeric"});
 }
 tick(); setInterval(tick,1000);
+/* mobile menu */
+const setMenu=o=>{$("nav").classList.toggle("open",o);$("menuBtn").setAttribute("aria-expanded",o);$("menuBtn").textContent=o?"✕":"☰"};
+$("menuBtn").onclick=()=>setMenu(!$("nav").classList.contains("open"));
+$("nav").addEventListener("click",e=>{if(e.target.closest("a"))setMenu(false)});
 render();
 </script>
 
