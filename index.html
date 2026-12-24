@@ -574,7 +574,7 @@ $("enq").addEventListener("submit",e=>{
 async function api(path,body,token){
   let r; try{ r=await fetch(WORKER_URL+path,{method:"POST",headers:Object.assign({"Content-Type":"application/json"},token?{Authorization:"Bearer "+token}:{}),body:JSON.stringify(body||{})}); }catch(_){ throw new Error("gen"); }
   let j={}; try{ j=await r.json(); }catch(_){}
-  if(!j.ok) throw new Error(({cred:"cred",otp:"otp",exists:"exists",rate:"rate",cooldown:"rate"})[j.error]||"gen");
+  if(!j.ok) throw new Error(({cred:"cred",otp:"otp",exists:"exists",rate:"rate",cooldown:"rate",not_agent:"not_agent"})[j.error]||"gen");
   return j;
 }
 async function dk(pw,email){ // password is stretched in the browser; the real password never leaves this device
