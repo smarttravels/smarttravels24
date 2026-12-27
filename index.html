@@ -268,6 +268,11 @@ html{scroll-padding-top:160px}
 #agentHint{display:none;color:var(--mute);font-size:13px;margin:0 0 10px}
 @media(max-width:560px){.adm-top{padding:0;width:40px;height:40px;justify-content:center}.adm-top span{display:none}.nav{column-gap:8px}}
 </style>
+<meta name="application-name" content="SMART TRAVELS">
+<meta name="apple-mobile-web-app-title" content="SMART TRAVELS">
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>if(location.pathname==='/'&&(matchMedia('(display-mode: standalone)').matches||navigator.standalone))location.replace('/app.html');</script>
 </head>
 <body>
 <header><div class="clk" role="timer" aria-label="Live time"><div class="wrap"><i class="dot"></i><span id="clkD"></span><b id="clkT">--:--:--</b><em>IST</em></div></div><div class="wrap nav">
@@ -799,5 +804,6 @@ render();
 
 
 <div id="billPrint"></div>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js');</script>
 </body>
 </html>
