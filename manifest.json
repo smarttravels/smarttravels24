@@ -1,7 +1,7 @@
 {
  "id": "/",
- "name": "SMART TRAVELS",
- "short_name": "SMART TRAVELS",
+ "name": "SMART TRAVELS\u2122",
+ "short_name": "SMART TRAVELS\u2122",
  "start_url": "/app.html",
  "scope": "/",
  "display": "standalone",
