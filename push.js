@@ -11,7 +11,7 @@ async function on(){
   const reg=await navigator.serviceWorker.ready;
   let s=await reg.pushManager.getSubscription();
   if(!s){const k=await fetch(P+"/key").then(r=>r.json());s=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:bytes(k.key)})}
-  await post("/sub",{sub:s.toJSON(),token:localStorage.getItem("st_t")});show(true);return reg;
+  await post("/sub",{sub:s.toJSON(),token:sessionStorage.getItem("st_t")});show(true);return reg;
 }
 b.onclick=async()=>{b.disabled=true;try{
   if(await Notification.requestPermission()!=="granted")throw 0;
@@ -19,7 +19,7 @@ b.onclick=async()=>{b.disabled=true;try{
 }catch(_){show(false);alert("Could not turn on reminders. Please allow notifications and try again.")}};
 show(false);
 // हर बार ऐप खुलने या login होने पर नया token भेजें
-const sync=()=>{if(localStorage.getItem("st_t")&&Notification.permission==="granted")on().catch(()=>show(false))};
+const sync=()=>{if(sessionStorage.getItem("st_t")&&Notification.permission==="granted")on().catch(()=>show(false))};
 sync();new MutationObserver(sync).observe(at,{childList:true});
 document.getElementById("logoutBtn")?.addEventListener("click",async()=>{
   show(false);const s=await(await navigator.serviceWorker.ready).pushManager.getSubscription();

@@ -441,6 +441,21 @@ html{scroll-padding-top:160px}
 </div></div>
 
 <script>
+// Login lasts only while the page is open, and ends after 10 minutes without activity.
+(()=>{const S=sessionStorage,MAX=6e5,KEYS=["st_t","st_n","st_r"];
+KEYS.forEach(k=>localStorage.removeItem(k)); // clear logins saved by the old version
+const clear=()=>KEYS.concat("st_last").forEach(k=>S.removeItem(k));
+const stale=()=>S.getItem("st_t")&&Date.now()-Number(S.getItem("st_last")||0)>MAX;
+if(stale())clear();
+let gone=false;
+const check=()=>{if(!gone&&stale()){gone=true;clear();location.reload()}return gone};
+const touch=()=>{if(!check()&&S.getItem("st_t"))S.setItem("st_last",Date.now())};
+["pointerdown","pointermove","keydown","scroll","touchstart"].forEach(e=>addEventListener(e,touch,{capture:true,passive:true}));
+document.addEventListener("visibilitychange",check);addEventListener("pageshow",check);
+setInterval(check,15000);
+})();
+</script>
+<script>
 /* ===== SETTINGS (see SETUP.md) ===== */
 const WHATSAPP = "919093967576";
 const WORKER_URL = "https://smarttravels-api.mds-aktar019.workers.dev";   // e.g. "https://smarttravels-api.YOURNAME.workers.dev"  (no slash at the end)
@@ -757,7 +772,7 @@ function renderMy(){
 async function downloadETicket(t,btn){
   if(btn){btn.disabled=true;}
   try{
-    const z=await api("/eticket/download",{ticketId:t.ticketId},localStorage.getItem("st_t"));
+    const z=await api("/eticket/download",{ticketId:t.ticketId},sessionStorage.getItem("st_t"));
     const raw=atob(z.pdfBase64||"");const bytes=new Uint8Array(raw.length);
     for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
     const url=URL.createObjectURL(new Blob([bytes],{type:"application/pdf"}));
@@ -770,7 +785,7 @@ async function downloadETicket(t,btn){
 async function downloadInvoice(b,btn){
   if(btn){btn.disabled=true;}
   try{
-    const z=await api("/invoice/download",{billUuid:b.uuid},localStorage.getItem("st_t"));
+    const z=await api("/invoice/download",{billUuid:b.uuid},sessionStorage.getItem("st_t"));
     const raw=atob(z.pdfBase64||"");const bytes=new Uint8Array(raw.length);
     for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
     const url=URL.createObjectURL(new Blob([bytes],{type:"application/pdf"}));
@@ -787,10 +802,10 @@ $("acOut").onclick=()=>$("logoutBtn").click();
 addEventListener("popstate",closeAcct);
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("my").style.display!=="none")$("acBack").click()});
 async function loadMy(){
-  const box=$("my"),t=localStorage.getItem("st_t");if(!t)return;
+  const box=$("my"),t=sessionStorage.getItem("st_t");if(!t)return;
   openAcct();$("myList").textContent="Loading…";
   try{
-    const r=await api("/mybookings",{},t);if(localStorage.getItem("st_t")!==t)return;
+    const r=await api("/mybookings",{},t);if(sessionStorage.getItem("st_t")!==t)return;
     MY=r;const pr=r.profile||{};
     $("pfAv").textContent=(pr.name||"?").trim().charAt(0).toUpperCase();
     $("pfName").textContent=pr.name||"";
@@ -806,10 +821,10 @@ async function loadMy(){
 }
 document.querySelectorAll(".pf-tabs button").forEach(b=>b.onclick=()=>{myTab=b.dataset.t;if(MY)renderMy()});
 $("myBtn").onclick=loadMy;
-function session(r){localStorage.setItem("st_t",r.token);localStorage.setItem("st_n",r.name);localStorage.setItem("st_r",r.role||"");if(!r.role)api("/me",{},r.token).then(m=>{localStorage.setItem("st_r",m.role||"");showUser()}).catch(()=>{});$("authModal").classList.remove("open");$("authForm").reset();showUser();loadMy()}
-function showUser(){const n=localStorage.getItem("st_n"),on=!!(n&&localStorage.getItem("st_t"));$("userBox").style.display=on?"flex":"none";$("loginBtn").style.display=on?"none":"";$("userName").textContent=on?tr("hello")+", "+n+(localStorage.getItem("st_r")==="agent"?" ("+tr("agent")+")":""):""}
-$("logoutBtn").onclick=async()=>{const t=localStorage.getItem("st_t");localStorage.removeItem("st_t");localStorage.removeItem("st_n");localStorage.removeItem("st_r");closeAcct();$("myList").textContent="";showUser();if(t&&WORKER_URL)api("/logout",{},t).catch(()=>{})};
-(async()=>{const t=localStorage.getItem("st_t");if(t&&WORKER_URL){try{const r=await api("/me",{},t);localStorage.setItem("st_n",r.name);localStorage.setItem("st_r",r.role||"")}catch(x){if(x.message==="cred"){localStorage.removeItem("st_t");localStorage.removeItem("st_n")}}}showUser()})();
+function session(r){sessionStorage.setItem("st_t",r.token);sessionStorage.setItem("st_last",Date.now());sessionStorage.setItem("st_n",r.name);sessionStorage.setItem("st_r",r.role||"");if(!r.role)api("/me",{},r.token).then(m=>{sessionStorage.setItem("st_r",m.role||"");showUser()}).catch(()=>{});$("authModal").classList.remove("open");$("authForm").reset();showUser();loadMy()}
+function showUser(){const n=sessionStorage.getItem("st_n"),on=!!(n&&sessionStorage.getItem("st_t"));$("userBox").style.display=on?"flex":"none";$("loginBtn").style.display=on?"none":"";$("userName").textContent=on?tr("hello")+", "+n+(sessionStorage.getItem("st_r")==="agent"?" ("+tr("agent")+")":""):""}
+$("logoutBtn").onclick=async()=>{const t=sessionStorage.getItem("st_t");sessionStorage.removeItem("st_t");sessionStorage.removeItem("st_n");sessionStorage.removeItem("st_r");closeAcct();$("myList").textContent="";showUser();if(t&&WORKER_URL)api("/logout",{},t).catch(()=>{})};
+(async()=>{const t=sessionStorage.getItem("st_t");if(t&&WORKER_URL){try{const r=await api("/me",{},t);sessionStorage.setItem("st_n",r.name);sessionStorage.setItem("st_r",r.role||"")}catch(x){if(x.message==="cred"){sessionStorage.removeItem("st_t");sessionStorage.removeItem("st_n")}}}showUser()})();
 
 if(matchMedia("(prefers-reduced-motion: reduce)").matches){const p=document.getElementById("plane");if(p)p.style.display="none"}
 /* ===== Live clock (India time, ticks every second) ===== */
