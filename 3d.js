@@ -31,7 +31,7 @@ if(!still){
 // 3D globe और हवाई जहाज़
 const hero=document.querySelector(".hero");if(!hero)return;
 const c=document.createElement("canvas");c.id="globe";c.setAttribute("aria-hidden","true");hero.prepend(c);
-const g=c.getContext("2d"),S=600,R=205;c.width=c.height=S;
+const g=c.getContext("2d"),S=600,R=190;c.width=c.height=S;
 const pts=[];for(let i=0;i<700;i++){const y=1-2*(i+.5)/700,r=Math.sqrt(1-y*y),a=i*2.39996;pts.push([r*Math.cos(a),y,r*Math.sin(a)])}
 let spin=0,drag=0,last=null,seen=true;
 const rot=([x,y,z],a,t=.38)=>{const X=x*Math.cos(a)+z*Math.sin(a),Z=z*Math.cos(a)-x*Math.sin(a);return[X,y*Math.cos(t)-Z*Math.sin(t),y*Math.sin(t)+Z*Math.cos(t)]};
@@ -46,7 +46,7 @@ function draw(){
   for(let i=1;i<40;i++){const q=orbit(a-i*.05),[x,y]=xy(q,1.28);g.fillStyle=`rgba(255,255,255,${(1-i/40)*.6})`;g.fillRect(x,y,3,3)}
   const q=orbit(a),[x,y]=xy(q,1.28),[nx,ny]=xy(orbit(a+.02),1.28);
   g.save();g.translate(x,y);g.rotate(Math.atan2(ny-y,nx-x));g.scale(1+q[2]*.3,1+q[2]*.3);
-  g.font="44px sans-serif";g.textAlign="center";g.textBaseline="middle";g.fillStyle="#f0cf7a";g.fillText("✈\uFE0E",0,0);g.restore();
+  g.font="92px sans-serif";g.textAlign="center";g.textBaseline="middle";g.fillStyle="#f0cf7a";g.fillText("✈\uFE0E",0,0);g.restore();
 }
 function loop(){if(seen&&!document.hidden){spin+=.004;draw()}requestAnimationFrame(loop)}
 c.onpointerdown=e=>last=e.clientX;

@@ -267,6 +267,30 @@ html{scroll-padding-top:160px}
 .roles button.on{border-color:var(--gold);color:var(--gold2);background:rgba(212,164,55,.12)}
 #agentHint{display:none;color:var(--mute);font-size:13px;margin:0 0 10px}
 @media(max-width:560px){.adm-top{padding:0;width:40px;height:40px;justify-content:center}.adm-top span{display:none}.nav{column-gap:8px}}
+
+/* ===== v8 desktop layout ===== */
+@media(min-width:1000px){
+.wrap{width:min(1320px,90%)}
+#my>.wrap{max-width:1200px}
+.hero{display:flex;align-items:center;min-height:min(820px,calc(100vh - 112px));padding:40px 0 140px}
+.hero>.wrap{flex:none}
+.hero .in{max-width:min(660px,52%)}
+.hero h1{font-size:clamp(46px,min(5.2vw,9.5vh),88px)}
+.hero p{font-size:18px;max-width:580px}
+.hero #globe{right:max(1vw,calc((100% - 1320px)/2 - 30px));top:calc(50% - 50px);transform:translateY(-50%);width:min(680px,46vw)}
+.show{margin-top:-90px}
+.show .poster{max-width:1100px;margin-inline:auto}
+}
+@media(min-width:1000px) and (max-height:760px){
+.hero{padding:22px 0 110px}
+.hero .kick{margin-bottom:8px}
+.hero h1{margin-bottom:10px}
+.hero .rule{margin:8px 0 10px}
+.hero p{font-size:16px}
+.cta{margin-top:16px}
+.pil{margin-top:18px;padding:10px 16px}
+.hero #globe{width:min(520px,44vw)}
+}
 </style>
 <meta name="application-name" content="SMART TRAVELS™">
 <meta name="apple-mobile-web-app-title" content="SMART TRAVELS™">
