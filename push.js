@@ -21,6 +21,8 @@ show(false);
 // हर बार ऐप खुलने या login होने पर नया token भेजें
 const sync=()=>{if(sessionStorage.getItem("st_t")&&Notification.permission==="granted")on().catch(()=>show(false))};
 sync();new MutationObserver(sync).observe(at,{childList:true});
+// login के तुरंत बाद भी बटन अपने-आप on हो
+const u=document.getElementById("userBox");if(u)new MutationObserver(sync).observe(u,{attributes:true});
 document.getElementById("logoutBtn")?.addEventListener("click",async()=>{
   show(false);const s=await(await navigator.serviceWorker.ready).pushManager.getSubscription();
   if(s){post("/unsub",{endpoint:s.endpoint}).catch(()=>{});s.unsubscribe()}

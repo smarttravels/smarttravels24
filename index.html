@@ -425,8 +425,8 @@ html{scroll-padding-top:160px}
   <form id="authForm" novalidate>
     <div id="rName"><label for="a_name" data-i="an"></label><input id="a_name" maxlength="80" autocomplete="name"></div>
     <div id="rPhone"><label for="a_phone" data-i="aph"></label><input id="a_phone" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel-national" placeholder="9876543210"></div>
-    <div><label for="a_email" data-i="ae"></label><input id="a_email" type="email" autocomplete="email"></div>
-    <div id="rPass"><label for="a_pass" id="lPass"></label><input id="a_pass" type="password" minlength="8" autocomplete="current-password"></div>
+    <div><label for="a_email" data-i="ae"></label><input id="a_email" name="username" type="email" autocomplete="username"></div>
+    <div id="rPass"><label for="a_pass" id="lPass"></label><input id="a_pass" name="password" type="password" minlength="8" autocomplete="current-password"></div>
     <div id="rPass2"><label for="a_pass2" data-i="apc"></label><input id="a_pass2" type="password" minlength="8" autocomplete="new-password"></div>
     <div id="rOtp"><label for="a_otp" data-i="ao"></label><input id="a_otp" inputmode="numeric" maxlength="6" autocomplete="one-time-code"></div>
     <div id="rPromo"><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="a_promo" checked style="width:auto;margin:0"><span data-i="promo"></span></label></div>
@@ -648,6 +648,11 @@ $("roleC").onclick=()=>setRole("customer"); $("roleA").onclick=()=>setRole("agen
 $("tabIn").onclick=()=>setMode("in"); $("tabUp").onclick=()=>setMode("up");
 $("forgotBtn").onclick=()=>setMode(mode==="in"?"fp":"in");
 $("loginBtn").onclick=()=>{setMode("in");$("authModal").classList.add("open");$("a_email").focus()};
+// पासवर्ड browser के password manager में रहता है, website खुद उसे save नहीं करती
+function remember(id,password){if(window.PasswordCredential)navigator.credentials.store(new PasswordCredential({id,password})).catch(()=>{})}
+async function fillSaved(){if(!window.PasswordCredential)return;try{const c=await navigator.credentials.get({password:true,mediation:"optional"});
+if(c&&c.password&&!$("a_email").value){$("a_email").value=c.id;$("a_pass").value=c.password}}catch(_){}}
+$("loginBtn").addEventListener("click",fillSaved);
 $("authForm").addEventListener("submit",async e=>{
   e.preventDefault(); const m=$("authMsg"), btn=$("authBtn");
   if(!WORKER_URL) return note(m,"e_off");
@@ -659,7 +664,7 @@ $("authForm").addEventListener("submit",async e=>{
   if(mode==="up"&&!otpSent&&pw!==pw2) return note(m,"e_match");
   btn.disabled=true; m.className="msg";
   try{
-    if(mode==="in"){ session(await api("/login",{email,key:await dk(pw,email),as:loginAs})); }
+    if(mode==="in"){ session(await api("/login",{email,key:await dk(pw,email),as:loginAs})); remember(email,pw); }
     else if(!otpSent){ await api("/otp/send",{email,purpose:mode==="up"?"signup":"reset"}); otpSent=true; authUI(); note(m,"asent","ok"); }
     else if(mode==="up"){ session(await api("/signup",{email,name,phone,key:await dk(pw,email),otp,promo:$("a_promo").checked})); }
     else { await api("/reset",{email,key:await dk(pw,email),otp}); setMode("in"); note($("authMsg"),"adone","ok"); }
