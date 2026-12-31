@@ -638,12 +638,9 @@ function setRole(r){loginAs=r;$("roleC").classList.toggle("on",r==="customer");$
 $("roleC").onclick=()=>setRole("customer"); $("roleA").onclick=()=>setRole("agent");
 $("tabIn").onclick=()=>setMode("in"); $("tabUp").onclick=()=>setMode("up");
 $("forgotBtn").onclick=()=>setMode(mode==="in"?"fp":"in");
-$("loginBtn").onclick=()=>{setMode("in");$("authModal").classList.add("open");$("a_email").focus()};
+$("loginBtn").onclick=()=>{setMode("in");$("authModal").classList.add("open")};
 // पासवर्ड browser के password manager में रहता है, website खुद उसे save नहीं करती
 function remember(id,password){if(window.PasswordCredential)navigator.credentials.store(new PasswordCredential({id,password})).catch(()=>{})}
-async function fillSaved(){if(!window.PasswordCredential)return;try{const c=await navigator.credentials.get({password:true,mediation:"optional"});
-if(c&&c.password&&!$("a_email").value){$("a_email").value=c.id;$("a_pass").value=c.password}}catch(_){}}
-$("loginBtn").addEventListener("click",fillSaved);
 $("authForm").addEventListener("submit",async e=>{
   e.preventDefault(); const m=$("authMsg"), btn=$("authBtn");
   if(!WORKER_URL) return note(m,"e_off");
