@@ -19,7 +19,11 @@ self.addEventListener('push', e => e.waitUntil((async () => {
     const r = await fetch(PUSH + '/msg', { method: 'POST', body: JSON.stringify({ endpoint: s.endpoint }) });
     body = (await r.json()).body || body;
   } catch (_) {}
-  await self.registration.showNotification('SMART TRAVELS™', { body, icon: '/icon-192.png', tag: 'journey' });
+  // ऐप स्क्रीन पर खुला हो तो अपना साउंड, वरना फ़ोन वाला
+  const list = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+  const open = list.filter(c => c.visibilityState === 'visible' && /^\/app(\.html)?$/.test(new URL(c.url).pathname));
+  open.forEach(c => c.postMessage({ type: 'PLAY_SOUND' }));
+  await self.registration.showNotification('SMART TRAVELS™', { body, icon: '/icon-192.png', tag: 'journey', renotify: true, silent: open.length > 0 });
 })()));
 self.addEventListener('notificationclick', e => {
   e.notification.close();

@@ -1,3 +1,16 @@
+// नोटिफिकेशन साउंड
+(()=>{
+if(!("serviceWorker" in navigator))return;
+const a=new Audio("/notify.mp3");a.preload="auto";
+document.addEventListener("click",()=>{
+  a.muted=true;
+  a.play().then(()=>{a.pause();a.currentTime=0;a.muted=false}).catch(()=>{a.muted=false});
+},{once:true,capture:true});
+window.stChime=()=>{a.muted=false;a.currentTime=0;return a.play().catch(()=>{})};
+navigator.serviceWorker.addEventListener("message",e=>{if(e.data&&e.data.type==="PLAY_SOUND")window.stChime()});
+navigator.serviceWorker.startMessages();
+})();
+
 (()=>{const P="https://smarttravels-push.mds-aktar019.workers.dev";
 const at=document.getElementById("pfNext");
 if(!at||!("serviceWorker" in navigator)||!("PushManager" in window))return;
@@ -15,7 +28,7 @@ async function on(){
 }
 b.onclick=async()=>{b.disabled=true;try{
   if(await Notification.requestPermission()!=="granted")throw 0;
-  (await on()).showNotification("SMART TRAVELS™",{body:"Reminders are on. We will notify you one day before your journey.",icon:"/icon-192.png"});
+  const reg=await on();window.stChime?.();reg.showNotification("SMART TRAVELS™",{silent:true,body:"Reminders are on. We will notify you one day before your journey.",icon:"/icon-192.png"});
 }catch(_){show(false);alert("Could not turn on reminders. Please allow notifications and try again.")}};
 show(false);
 // हर बार ऐप खुलने या login होने पर नया token भेजें
