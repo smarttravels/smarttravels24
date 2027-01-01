@@ -207,12 +207,12 @@ function byDate(live){
   dates.textContent="";
   const g=new Map();live.forEach(o=>{const k=new Date(o.travelDate).toDateString();if(!g.has(k))g.set(k,[]);g.get(k).push(o)});
   dates.hidden=live.length<2;if(dates.hidden)return;
-  dates.append(el("h4","तारीख़ के हिसाब से bookings"));
+  dates.append(el("h4","Bookings by date"));
   const rows=[...g.values()].map(os=>{const d=el("details"),sm=el("summary");
     sm.append(el("span",new Date(os[0].travelDate).toLocaleDateString("en-GB",{weekday:"short",day:"2-digit",month:"short",year:"numeric"})),el("em",os.length+(os.length>1?" bookings":" booking")));
     d.append(sm);os.forEach((o,i)=>{const p=el("p",(i+1)+". "+(o.sector||"Journey"));p.append(el("small",o.passengerName||""));d.append(p)});dates.append(d);return d});
   if(rows.length>5){const more=el("button");more.type="button";let open=false;
-    const paint=()=>{rows.forEach((r,i)=>r.hidden=!open&&i>4);more.textContent=open?"▴ कम तारीख़ें":"+ और "+(rows.length-5)+" तारीख़ें ▾"};
+    const paint=()=>{rows.forEach((r,i)=>r.hidden=!open&&i>4);more.textContent=open?"▴ Fewer dates":"+ "+(rows.length-5)+(rows.length-5>1?" more dates ▾":" more date ▾")};
     more.onclick=()=>{open=!open;paint()};paint();dates.append(more)}
 }
 const route=sector=>{const r=el("div","","bp-route"),p=(sector||"").split(/\s*(?:->|→|–|\s-\s|\bto\b)\s*/i).filter(Boolean);
@@ -235,7 +235,7 @@ function pass(){
     const list=el("div","","bp-list");
     const rows=same.slice(1).map((o,i)=>{const d=el("div",(i+2)+". "+(o.sector||"Journey")+" "),n=el("small",o.passengerName||"");d.append(n);d.hidden=i>1;list.append(d);return d});
     if(rows.length>2){const more=el("button");more.type="button";let open=false;
-      const paint=()=>{rows.forEach((r,i)=>r.hidden=!open&&i>1);more.textContent=open?"▴ कम दिखाएँ":"+ और "+(rows.length-2)+" देखें ▾"};
+      const paint=()=>{rows.forEach((r,i)=>r.hidden=!open&&i>1);more.textContent=open?"▴ Show less":"+ "+(rows.length-2)+" more ▾"};
       more.onclick=()=>{open=!open;paint()};paint();list.append(more)}
     main.append(list);
   }
